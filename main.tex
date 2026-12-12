@@ -1,0 +1,2336 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A sub-square-root error for list edge coloring},
+  pdfauthor={Peiwei Wu and Qian Peng}}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\err}{O_{\mu}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\mn}[2]{\lVert #1\rVert_{(#2)}}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\Cov}{Cov}
+\title{A sub-square-root error for list edge coloring}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 12, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed multiplicity bound and all sufficiently large maximum
+degrees $\Delta$, we prove that a loopless multigraph can be edge-colored
+from arbitrary lists of size
+$\Delta+\lceil16\Delta^{49999/100000}\rceil$.
+The same surplus over the maximum degree suffices for a full rainbow
+matching in a properly edge-colored multigraph of bounded multiplicity.
+We choose the centers of augmenting stars while a constant fraction of
+the vertices are still free. A polynomial in a Gram matrix of
+incidence vectors then corrects the degrees of the surviving stars. The estimate
+that permits this correction comes from removing whole edges at a time.
+A separate matching chosen in the first layer allows us to complete
+the coloring with only one reserved slot in each final request.
+As an immediate consequence of the same local matching proposition,
+every nonempty $D$-regular $3$-uniform hypergraph on $N$ vertices with
+bounded pair degrees has a matching leaving fewer than
+$\frac{N}{2}D^{-50008/100000}$ vertices uncovered, improving the
+Alon--Kim--Spencer $D^{-1/2}$ exponent in the $3$-uniform case uniformly
+in $N$.
+\end{abstract}
+
+\section{Disjoint choices and list edge coloring}\label{sec:intro}
+
+How many colors must one offer each edge of a graph of maximum degree
+$\Delta$ if the lists can be different even on adjacent edges?
+The list chromatic index $\chi'_\ell(G)$ is the least $k$ for which
+every assignment of lists of $k$ colors admits a proper edge coloring
+from those lists. The list edge coloring conjecture asserts that
+$\chi'_\ell(G)=\chi'(G)$, where $\chi'(G)$ is the ordinary chromatic
+index. For simple graphs, Vizing's theorem \cite{Vizing} would then give
+$\chi'_\ell(G)\le\Delta+1$. We give a self-contained proof of a bound
+with additive term $o(\sqrt{\Delta})$.
+
+The argument applies to a choice problem in which the two ends of an
+edge need not use a common name for a color. All sets are finite. We
+count occurrences with their labels, so two equal pairs on different
+lists count twice. A matching is a family of pairwise disjoint sets.
+
+\begin{theorem}[Disjoint pairs]\label{thm:pairs}
+Fix an integer $\mu\ge1$, and put
+\[
+ \alpha=\frac{49999}{100000},\qquad
+ B=\bigl(10^6(\mu+1)\bigr)^{2^{2^{40}}},\qquad
+ X_0=B^{2^{200}},\qquad D_0(\mu)=X_0^{100000}.
+\]
+Let $D\ge D_0(\mu)$ be an integer. Each job $a$ has a list of at least
+$D+\lceil16D^\alpha\rceil$ unordered pairs of distinct slots.
+Suppose that each list is a matching, each slot occurs at most $D$
+times in all the lists together, and each pair occurs at most $\mu$
+times. Then one can choose one pair from each list so that the chosen
+pairs form a matching.
+\end{theorem}
+
+\begin{corollary}[List edge coloring]\label{cor:lists}
+Let $G$ be a loopless multigraph of maximum degree $\Delta$ and
+multiplicity at most $\mu$. Then
+\[
+ \begin{aligned}
+ \chi'_\ell(G)&\le\Delta+\lceil16\Delta^\alpha\rceil
+     &&\text{if }\Delta\ge D_0(\mu),\\
+ \chi'_\ell(G)&\le\Delta+(17+D_0(\mu))\Delta^\alpha
+     &&\text{if }\Delta\ge1 .
+ \end{aligned}
+\]
+In particular both bounds hold for simple graphs with $\mu=1$.
+\end{corollary}
+\begin{proof}
+Give each edge $uv$ its own job, with a pair $\{(u,c),(v,c)\}$ for
+every color $c$ on its list. Different colors give disjoint pairs.
+A slot $(u,c)$ occurs at most $\deg(u)$ times, and a repeated pair
+requires parallel edges. Theorem~\ref{thm:pairs} with $D=\Delta$
+gives precisely a proper coloring. For $1\le\Delta<D_0(\mu)$ greedy
+coloring needs only $2\Delta-1$ choices, since an edge has at most
+$2\Delta-2$ colored neighbors. This proves the second bound in that
+range, and the first bound implies it in the remaining range.
+An edgeless graph needs no colors.
+\end{proof}
+
+\begin{corollary}[Full rainbow matchings]\label{cor:rainbow}
+Let $D\ge D_0(\mu)$ be an integer, and let a loopless multigraph of
+maximum degree at most $D$ and multiplicity at most $\mu$ be properly
+edge-colored. If every color class has size at least
+$D+\lceil16D^\alpha\rceil$, then there is a matching containing exactly
+one edge of each color.
+\end{corollary}
+\begin{proof}
+Use the vertices as slots and the color classes as the lists of the
+jobs. Properness makes every list a matching.
+\end{proof}
+
+Conversely, coloring each pair with its job gives the multigraph in
+Corollary~\ref{cor:rainbow}. In particular there is no restriction on
+the number of jobs in terms of $D$.
+
+\begin{corollary}[Nearly perfect matchings in $3$-uniform hypergraphs]\label{cor:triplematching}
+Fix an integer $\mu\ge1$, and let $D\ge D_0(\mu)$ be an integer. Let
+$\cH$ be a nonempty $D$-regular family of triples on $N$ vertices whose
+pair degrees are at most $\mu$. Then $\cH$ admits a matching $\cM$
+whose set $U=V(\cH)\setminus\bigcup\cM$ of uncovered vertices satisfies
+\[
+ \sum_{x\in U,\;x\ne v}\deg_{\cH}(v,x)<D^{49992/100000}
+ \qquad\text{for every }v\in V(\cH),
+\]
+and in particular
+\[
+ |U|<\frac{N}{2}\,D^{-50008/100000}.
+\]
+\end{corollary}
+
+Corollary~\ref{cor:triplematching} follows in a few lines from
+Proposition~\ref{prop:tracked} in Section~\ref{sec:iterate}.
+
+\subsection{Related results}
+
+Galvin \cite{Galvin} proved the list edge coloring conjecture for
+bipartite multigraphs. H\"aggkvist and Janssen \cite{HJ} proved
+$\chi'_\ell(K_n)\le n$ and obtained an additive
+$O(\Delta^{2/3}\sqrt{\log\Delta})$ bound for simple graphs.
+Kahn's asymptotic theorem \cite{Kahn96} gives
+$\chi'_\ell=(1+o(1))\Delta$ for hypergraphs of bounded rank and
+maximum pair degree $o(\Delta)$. For general multigraphs Kahn
+\cite{Kahn00} proved asymptotic equality with the fractional chromatic
+index. The dependence on the multiplicity in
+Corollary~\ref{cor:lists} allows us to measure the error from $\Delta$
+itself. A different regime for hypergraphs is treated by Kang, Kelly,
+K\"uhn, Methuku and Osthus \cite[Theorem~1.3]{KKKMO}. For fixed
+$\varepsilon>0$ and sufficiently large $n$ they give the bound $tn$
+on $n$ vertices with pair degrees at most $t$ and maximum degree at
+most $(1-\varepsilon)tn$.
+
+For simple graphs the quantitative benchmark is the bound of Molloy
+and Reed \cite{MR},
+\[
+                  \chi'_\ell(G)\le\Delta+
+                           O(\Delta^{1/2}\log^4\Delta).
+\]
+Michael Molloy announced the stronger bound
+$\Delta+\Delta^{2/5}\operatorname{poly}(\log\Delta)$ at the UCSD
+Combinatorics Seminar in May 2024 \cite{MolloyUCSD} and at the
+Random Structures \& Algorithms conference at TU Wien in 2025
+\cite{MolloyRSA}. To our knowledge no full manuscript of that proof
+has been publicly posted at the time of writing. The exponent $2/5$
+in the announcements is smaller than ours. The proof here gives an
+explicit exponent below $1/2$ in the full disjoint-pairs setting.
+The exact list edge coloring conjecture remains open.
+
+For rainbow matchings the distinction between the maximum degree and
+the number of colors matters. Encoding jobs and slots as the two parts
+of a bipartite $3$-uniform hypergraph (rank parameter $k=2$ and maximum
+pair degree at most $\mu$), the most direct general-purpose predecessor
+to Theorem~\ref{thm:pairs} is the bipartite matching theorem of Gould
+and Kelly \cite[Theorem~1.6]{GK}, which permits $B=\sqrt{D/\mu}$ and
+yields a sufficient additive surplus of order
+$\mu^{(1-\gamma)/2}D^{1/2+\gamma/2}\log^A D$. In a more general
+setting, Delcourt and
+Postle \cite[Theorem~2.11]{DP} obtain $D$ edge-disjoint full rainbow
+matchings with color classes of size at least $D+D^{1-\delta}$, for
+some $\delta>0$ depending on the rank and a power saving in the pair
+degrees and the color degrees at vertices. We use properness and fixed
+multiplicity to obtain the stated surplus for one matching.
+Wdowinski \cite[Theorem~7]{Wd} gives simple bipartite examples with
+color classes of size at least $\Delta+1$ and no full rainbow matching,
+and simple examples with at least $\Delta+2$ for infinitely many
+$\Delta$. With unrestricted multiplicity the obstruction can reach
+$\lfloor3\Delta/2\rfloor$.
+
+For nearly perfect matchings in $D$-regular $k$-uniform linear
+hypergraphs on $N$ vertices, Alon, Kim and Spencer \cite{AKS} showed
+that at most $O(ND^{-1/2}\log^{3/2}D)$ vertices need be left uncovered
+when $k=3$ (and $ND^{-1/(k-1)+o(1)}$ for $k>3$), and asked whether the
+exponent $-1/(k-1)$ is tight. Kang, K\"uhn, Methuku and Osthus
+\cite[Theorem~1.4]{KKMO} improved this exponent for all $k>3$ (subject
+to a growth relation between $D$ and $N$), leaving the $3$-uniform case
+open. Corollary~\ref{cor:triplematching} breaks the $D^{-1/2}$ barrier
+for $3$-uniform regular hypergraphs uniformly in $N$ and for any fixed
+pair-degree bound $\mu$.
+
+\subsection{Where the square root enters}
+
+There are two distinct difficulties in a direct nibble. The first
+concerns the propagation of errors. In the graph specialization of
+the iteration of Molloy and Reed \cite[Sections~2--5]{MR}, let $L$
+be the guaranteed list size and $S$ the upper bound on the number of
+remaining edges at a vertex that can use a given color. Write
+\[
+ a=(1-1/L)^{2S-2},\qquad b=1-aS/L .
+\]
+Before concentration allowances, the new values are $Lb^2$ and
+$Sb(1-a)$. Their difference is
+\[
+                      Lb^2-Sb(1-a)=b(L-S).
+\]
+Thus even the initial gap is contracted. Lowering the first estimate
+and raising the second costs $(\sqrt L+\sqrt S)\log^2\Delta$ in the
+gap at each step. At $L,S$ of order $\Delta$ this already spends
+square-root slack. The identity describes the limitation of that
+induction, without implying any corresponding lower bound on lists.
+
+The second difficulty concerns the choices left near the end.
+Encode an assignment as a triple consisting of a job and its two
+slots. In a $D$-regular system, if vertices survive independently with
+probability $p$, a given surviving vertex has expected degree $Dp^2$.
+When the triples through it are otherwise disjoint, the variance is
+$Dp^2(1-p^2)$. At $p=D^{-1/2}$ the expected degree is one, while the
+number of surviving jobs in a typical set of $D$ jobs is still of
+order $\sqrt D$. Even pairwise independence of vacancies can fail in
+an actual coloring. For example, let the three edges of a triangle
+propose independently from the same $k\ge2$ colors and keep proposals
+unique on the triangle. Conditional on one specified edge retaining
+color zero, the other proposals are independent and uniform on the
+other $k-1$ colors. Each of its ends sees color one with probability
+$(k-2)/(k-1)^2$, and the two events are disjoint. The indicators of
+missing color one at the two ends thus have covariance
+$-(k-2)^2/(k-1)^4$.
+
+\subsection{Three parts of the proof}
+
+\paragraph{Freezing the centers.}
+We set aside a matching of triples at constant density. At a triple
+$f$ in it we may replace $f$ by three disjoint triples, one through
+each point of $f$, with six distinct free vertices as leaves. This is
+the augmenting star of Kang, K\"uhn, Methuku and Osthus
+\cite[Definitions~4.1 and~4.2]{KKMO}. Their improvement for regular
+linear hypergraphs applies above uniformity three. Here we choose the
+centers early and carry out the thinning on the stars. Two stars must
+use different centers even if their leaves are disjoint.
+
+For example, suppose $f$ assigns color $c$ to $uv$. The arm through
+the job $uv$ can change its color to $d$. The other two arms can give
+$c$ to previously uncolored edges $uw$ and $vz$. This gains two
+edges. When $w=z$ the slot $(w,c)$ would occur twice, precisely a
+collision of leaves. With the center matching fixed there can be of
+order $D^3$ choices through a leaf. Thinning the free vertices gives
+the scale $D^3p^5$, which is $D^{1/2}$ at $p=D^{-1/2}$ and reaches
+one only at $p=D^{-3/5}$. We need just a small part of this range.
+As in the higher degree estimates of Gould and Kelly
+\cite[Theorems~1.4, 1.6 and~1.7]{GK}, it matters how many choices remain
+when several vertices are specified. Their matching estimate includes
+a restriction by the square root of the ratio of degree to pair
+degree. We shall also need to correct the degrees themselves.
+
+\paragraph{Correcting the degrees.}
+If $J$ is an incidence matrix and $\Omega$ is diagonal with the edge
+weights, multiplying the weight of $e$ by $1+\sum_{x\in e}v_x$
+changes the degree vector by $J\Omega J^{\tr}v$. A near-null
+direction of this matrix seems to preclude a useful inverse. But in
+that direction the sum of the coordinates on a typical edge is small.
+Since vertices are removed in whole edges, the random error has small
+variance in the same direction. We exploit this fact with a polynomial
+whose residual is a normalized Dirichlet kernel. The degree of the
+polynomial also limits the distance over which trials can interact.
+Sections~\ref{sec:prob}--\ref{sec:correct} establish the correction,
+including the products in which the incidence weights and the errors
+depend on the same trials. Section~\ref{sec:iterate} iterates it.
+
+\paragraph{Finishing with one reserved slot.}
+Set $r=D^\alpha$. Reserving slots at rate $r/D$ gives only
+$r^2/D=o(1)$ expected doubly reserved choices among $D$ pairs.
+Instead, a remaining job asks for a pair with one reserved slot.
+The other slot is freed by moving an assignment protected since the
+first layer. The job being moved has its own doubly reserved pair.
+Many jobs together can supply these moves even when a particular job
+has no such pair. Section~\ref{sec:reserve} prepares this reserve
+before any matching is sampled and uses it after all star replacements.
+
+\subsection{Parameters and fixed factors}\label{sec:constants}
+
+Write $D=X^{100000}$ with $X\ge X_0$, and set
+\[
+ R=\lceil X^{60}\rceil,\qquad
+ m=2^{\lceil\log_2(X^{72})\rceil},\qquad
+ \rho=1/20,\qquad \theta=1/100.
+\]
+Unsubscripted logarithms are natural. We use
+$\log D<X^{1/10}/10^6$, which follows from
+$\log X\le20X^{1/20}$ and the lower bound on $X$.
+
+In $\lesssim$ and $\err(\,\cdot\,)$ the factors depend at most on
+$\mu$. We describe the slack in our explicit threshold. The only
+long iteration with a fixed number of steps is bounded separately
+in Lemma~\ref{lem:centers}. Its error factor is below $B^{1/4}$.
+The resampling counts use at most $100^{10(2^{16}+1)}$ as a factor.
+For the remaining elementary counts one may allow $10^{100}$ for
+the choices of positions, permutations, inclusion-exclusion on at
+most seven points and reciprocal survival factors (at most $40$ per
+point), and $(1+\mu)^{20}$ for choices through prescribed pairs.
+Each of these allowances, as well as the marginal adjustment
+$B^{1/2}$ below, is at most $B$.
+
+For clarity, a common upper bound for the accumulated fixed factors
+in the estimates is
+\[
+                         B^{2^{100}}<X^{1/100}.
+\]
+To make this bookkeeping explicit, set $C_0=B$ and $C_{t}=C_{t-1}^{16}=B^{16^t}$
+for $t\ge1$. Whenever a step forms a sum of at most $B$ terms, each
+bounded by a product of at most fifteen earlier fixed factors from
+levels $\le t-1$ (with any sums over vertices or edges bounded by the
+displayed degree, norm, or incidence estimates), the resulting fixed
+factor is at most $B\cdot C_{t-1}^{15}\le C_t$. Table~\ref{tab:budget}
+assigns a budget level $C_t$ to every group of estimates in the proof,
+ending at $C_{16}=B^{16^{16}}=B^{2^{64}}<B^{2^{100}}<X^{1/100}$.
+All dependence on $m$, $R$, and the number of selection rounds is kept
+explicit throughout; in particular, the polynomial correction is
+estimated spectrally rather than through monomial coefficients.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Level & Budget & Estimates covered \\
+\midrule
+$0$  & $C_0=B$        & Elementary counts, isolation, Lemma~\ref{lem:centers} layers ($<B^{1/4}$), thinning ($B^{1/2}$) \\
+$1$  & $C_1=B^{16}$   & Resampling counts (Lemma~\ref{lem:changes}) and rooted star counts \eqref{eq:stars} \\
+$2$  & $C_2=B^{16^2}$ & Prospective weights and mean rows (Proposition~\ref{prop:mean}) \\
+$3$  & $C_3=B^{16^3}$ & Centered projection estimate (Proposition~\ref{prop:projection}) \\
+$4$  & $C_4=B^{16^4}$ & Row changes and quadratic resampling bound (Lemma~\ref{lem:row}) \\
+$5$  & $C_5=B^{16^5}$ & Smoothed product \eqref{eq:smooth} (Lemma~\ref{lem:products}) \\
+$6$  & $C_6=B^{16^6}$ & Auxiliary matrix tensors \eqref{eq:coeff}, means, and variances (Lemma~\ref{lem:products}) \\
+$7$  & $C_7=B^{16^7}$ & Selection flag-difference bound \eqref{eq:selectiondiff} (Lemma~\ref{lem:products}) \\
+$8$  & $C_8=B^{16^8}$ & Malformed-star approximation $\widetilde r$ \eqref{eq:approx} and star differences (Lemma~\ref{lem:products}) \\
+$9$  & $C_9=B^{16^9}$ & Unsmoothed product \eqref{eq:unsmooth} (Lemma~\ref{lem:products}) \\
+$10$ & $C_{10}=B^{16^{10}}$ & Polynomial matrix norms and residual \eqref{eq:filtered} (Lemma~\ref{lem:filter}) \\
+$11$ & $C_{11}=B^{16^{11}}$ & Corrected degree error \eqref{eq:correct} and potential bounds (Proposition~\ref{prop:correct}) \\
+$12$ & $C_{12}=B^{16^{12}}$ & Initial center/singleton bounds and multi-pin step \eqref{eq:pins} (Section~\ref{sec:iterate}) \\
+$13$ & $C_{13}=B^{16^{13}}$ & Multi-pin envelope \eqref{eq:envelope}, pair/center-load bounds \eqref{eq:exponents} (Section~\ref{sec:iterate}) \\
+$14$ & $C_{14}=B^{16^{14}}$ & Tracked-weight and singleton-loss bounds \eqref{eq:tracked} (Proposition~\ref{prop:tracked}) \\
+$15$ & $C_{15}=B^{16^{15}}$ & Reserve sampling and useful-triple bounds (Lemmas~\ref{lem:reserve}--\ref{lem:protected}) \\
+$16$ & $C_{16}=B^{16^{16}}$ & Protected-option counts \eqref{eq:many} and final switch loads (Theorem~\ref{thm:pairs}) \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-factor budget across the proof; all levels satisfy $C_t\le C_{16}=B^{2^{64}}<X^{1/100}$.}
+\label{tab:budget}
+\end{table}
+
+\section{Probability estimates}\label{sec:prob}
+
+All random variables below are functions of finitely many independent
+trials with finite ranges. Write $Z^{(i)}$ for $Z$ with coordinate
+$i$ replaced by an independent copy, $\delta_iF=F(Z^{(i)})-F(Z)$,
+and $\E_i'$ for averaging the replacement alone. For a real or
+Euclidean vector function $F$, put
+\[
+ V(F)=\sum_i\E_i'\norm{\delta_iF}_2^2,\qquad
+ \mn{F}{s}=(\E\norm{F}_2^s)^{1/s}.
+\]
+We use absolute values in the scalar case. The distinction between a
+moment bound linear in the moment order and a tail bound with its
+square root will matter in the polynomial estimate.
+
+\begin{lemma}[Resampling]\label{lem:moment}
+We have $\E\norm{F-\E F}_2^2\le\E V(F)$ and, for a power of two $s\ge2$,
+\begin{equation}\label{eq:moment}
+             \mn{F-\E F}{s}\le4s\,\mn{\sqrt{V(F)}}{s}.
+\end{equation}
+For scalar $f,g$, if every one-coordinate change of $g$ is at most
+$b$ in absolute value, then
+\begin{equation}\label{eq:cov}
+              |\Cov(f,g)|\le b\sum_i\E|\delta_i f|.
+\end{equation}
+For a vector $g$ the same assertion holds with the sum of the
+absolute coordinate covariances on the left if $\norm{\delta_i g}_1\le b$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal F_i$ expose the first $i$ coordinates and write
+$D_i F=\E[F\mid\mathcal F_i]-\E[F\mid\mathcal F_{i-1}]$.
+Independence gives $D_i F=-\E[\delta_i F\mid\mathcal F_i]$,
+where the replacement is also averaged. Differences at unequal
+indices are orthogonal in expectation by conditioning just before
+the later difference. Thus Jensen's inequality gives
+\[
+ \E\norm{F-\E F}_2^2
+   =\sum_i\E\norm{D_iF}_2^2
+   \le\sum_i\E\norm{\delta_i F}_2^2 .
+\]
+Likewise $\Cov(f,g_j)=\sum_i\E[D_if\,D_ig_j]$. Summing absolute
+values over $j$ and using
+$\sum_j|D_i g_j|\le\E[\norm{\delta_i g}_1\mid\mathcal F_i]$
+proves both forms of \eqref{eq:cov}.
+
+Put $U=\norm{F-\E F}_2$, $a_s=(\E U^s)^{1/s}$ and
+$v_s=\mn{\sqrt{V(F)}}{s}$. For $s\ge4$ apply the variance bound
+to $U^{s/2}$. With $U'=U(Z^{(i)})$ the mean value theorem gives
+\[
+ |U^{s/2}-(U')^{s/2}|^2
+ \le (s^2/4)\bigl(U^{s-2}+(U')^{s-2}\bigr)\norm{\delta_iF}_2^2 .
+\]
+The two terms have equal expectations by exchangeability. Hence
+\[
+ a_s^s\le a_{s/2}^s+(s^2/2)\E[U^{s-2}V(F)]
+       \le a_{s/2}^s+(s^2/2)a_s^{s-2}v_s^2
+\]
+by H\"older's inequality. If $a_s>0$, divide by $a_s^{s-2}$ and
+use $a_{s/2}\le a_s$ to get $a_s\le a_{s/2}+s v_s$.
+This also holds if $a_s=0$. Iteration from $a_2\le v_2$, using
+monotonicity of $v_s$ and summing a geometric series, proves
+\eqref{eq:moment}.
+\end{proof}
+
+\begin{lemma}[A random variance bound]\label{lem:tail}
+Let $F$ be scalar. Suppose that, pointwise, for $C\ge1$ and $v,b\ge0$,
+\begin{equation}\label{eq:randomvar}
+ V(F)\le C\Bigl(v+\sum_i a_iZ_i\Bigr),\qquad
+ 0\le a_i\le b^2,\qquad \sum_i a_i\E Z_i\le v,
+\end{equation}
+where the sum is over independent indicator coordinates with
+deterministic coefficients. Other trials may also enter $F$.
+For $\ell\ge1$,
+\begin{equation}\label{eq:tail}
+ \PP\bigl(|F-\E F|>20C(\sqrt{\ell v}+\ell b)\bigr)\le2e^{-\ell}.
+\end{equation}
+In particular if $V(F)\le v$ one can use $C=1$ and $b=0$.
+\end{lemma}
+
+\begin{proof}
+For positive $Y$ write $\Ent Y=\E(Y\log Y)-\E Y\log\E Y$.
+This is convex in $Y$ since $u\log(u/v)$ is jointly convex for
+$u,v>0$. Indeed, applying convexity of $x\log x$ to $u_j/v_j$
+with weights proportional to $\lambda_j v_j$ proves the latter
+claim for any convex combination with coefficients $\lambda_j$.
+The identity
+\[
+ \Ent Y=\E\Ent_iY+\Ent(\E_iY)
+\]
+follows on expanding, with $\E_i$ integrating coordinate $i$.
+Induct on the number of coordinates in the second term. For $j\ne i$,
+convexity gives $\Ent_j(\E_iY)\le\E_i\Ent_jY$ by independence.
+This proves $\Ent Y\le\sum_i\E\Ent_iY$.
+
+For $Y'=Y(Z^{(i)})$, concavity of $\log$ and symmetrization give
+\[
+ \Ent_iY\le \E_i(Y\log Y)-\E_iY\,\E_i\log Y
+     =\tfrac12\E_i\E_i'[(Y-Y')(\log Y-\log Y')].
+\]
+Take $Y=e^{tF}$. Since
+$|e^u-e^v|\le |u-v|(e^u+e^v)$, exchangeability now gives
+$\Ent Y\le t^2\E[YV(F)]$. For any $H$, Jensen's inequality for
+$\log$ under the density $Y/\E Y$, applied to $e^H\E Y/Y$, gives
+\[
+ \frac{\E[YH]}{\E Y}\le\frac{\Ent Y}{\E Y}+\log\E e^H .
+\]
+With $H=2t^2 V(F)$ the left side is at least $2\Ent Y/\E Y$.
+If $2Ct^2 b^2\le1$, use \eqref{eq:randomvar}, independence,
+$\log(1+u)\le u$ for $u\ge0$, and $e^u-1\le2u$ for $0\le u\le1$.
+We obtain
+\[
+ \begin{aligned}
+ \frac{\Ent Y}{\E Y}
+ &\le\log\E e^H\\
+ &\le2Ct^2v+\sum_i\log\bigl(1+\E Z_i(e^{2Ct^2a_i}-1)\bigr)\\
+ &\le2Ct^2v+4Ct^2\sum_i a_i\E Z_i\le6Ct^2v .
+ \end{aligned}
+\]
+For $\psi(t)=\log\E e^{t(F-\E F)}$ the entropy ratio equals
+$t\psi'(t)-\psi(t)$. Integrate $(\psi(t)/t)'\le6Cv$ from zero,
+using $\psi(0)=\psi'(0)=0$, to get $\psi(t)\le6Ct^2v$ for
+admissible $t>0$. The same calculation applies to $-F$.
+If $v=0$ then $F$ is constant almost surely by the variance bound,
+and \eqref{eq:tail} holds because $b\ge0$.
+Otherwise take
+\[
+ t=\min\{\sqrt{\ell/(6Cv)},\,1/(\sqrt{2C}\,b)\}>0,
+\]
+omitting the second term if $b=0$. Then $6Ct^2v\le\ell$ and
+$2\ell/t\le20C(\sqrt{\ell v}+\ell b)$. Exponential Markov on each
+side gives \eqref{eq:tail}.
+\end{proof}
+
+\begin{lemma}[Indicator sums]\label{lem:ind}
+Let $Y$ be a sum of independent indicators with weights in $[0,a]$,
+where $a>0$, and let $u=\E Y$. Then
+\[
+ \PP(Y<u/2)\le e^{-u/(8a)},\qquad
+ \PP(Y\ge t)\le\exp\bigl((u-t\log2)/a\bigr).
+\]
+With unit weights, $\PP(Y\ge h)\le(3u/h)^h$ for every positive
+integer $h$.
+\end{lemma}
+\begin{proof}
+For $0\le c\le a$, convexity gives
+$e^{sc/a}\le1+(c/a)(e^s-1)$. Multiplying expectations gives
+$\E e^{sY/a}\le\exp((e^s-1)u/a)$. Use $s=-\log2$ at $u/2$
+and $s=\log2$ at $t$. Here $1/2<\log2<3/4$ by integrating
+$1/x$ on $[1,2]$ and comparing with its minimum and its chord.
+With unit weights the expected number of successful $h$-subsets
+is at most $u^h/h!$, and $h!\ge(h/e)^h$ by integration of $\log x$.
+\end{proof}
+
+\begin{lemma}[Local lemma]\label{lem:lll}
+For events determined by independent trials, join two events when
+their sets of trials intersect. If the maximum degree plus one is at
+most a positive integer $d$ and each probability is at most $1/(4d)$,
+there is positive probability of avoiding all events.
+\end{lemma}
+\begin{proof}
+Set $z=1/(2d)$. Bernoulli's inequality gives
+$z(1-z)^{d-1}\ge1/(4d)$. Induct on the number of other events
+conditioned to be absent to show that the conditional probability
+of each event is at most $z$. Avoiding its nonneighbors alone
+leaves its probability unchanged by joint independence from their
+trials. If there are neighbors in the conditioning set, omitting
+their avoidance from the numerator and restoring it in the denominator
+costs at most $(1-z)^{-(d-1)}$ by the product rule and the shorter
+conditional bounds. This proves the induction. Positivity of each
+conditioning event follows by the same product rule from the previous
+bounds, as does positivity of simultaneous avoidance.
+\end{proof}
+
+We use \eqref{eq:moment} at $s=m$. A threshold four times its right
+side has exceptional probability at most $4^{-m}$ by Markov's
+inequality (a zero bound holds almost surely). For a family of at most
+$D^{100}$ variables, the $m$-norm of the maximum of their absolute
+values is at most $D^{100/m}<2$ times the largest $m$-norm, by
+summing $m$th powers. Throughout, each individual test in the
+matching experiments has failure probability at most $10e^{-m}$.
+
+\section{Two matching experiments}\label{sec:experiments}
+
+The first experiment chooses the centers and the protected matching.
+Each later experiment chooses disjoint stars. We start with the
+common sampling rule. In a weighted family the degree of a set of
+vertices is the sum of the weights of all edges containing the set.
+All weights are nonnegative. The rank is the maximum size of an edge.
+
+\subsection{One layer}
+
+On a family of nonempty edges of rank $k_0$, suppose that vertex
+degrees are at most one and pair degrees at most $\lambda$. Use
+$\gamma=\rho$ for $k_0\le3$ or $\gamma=\theta$ for $k_0\le7$. Mark
+edges independently, edge $e$ with probability $2\gamma w_e$ (since
+each edge is nonempty, $w_e\le1$). A mark is isolated if it meets no
+other mark. For $e$, let $p_e$ be the probability that all other edges
+meeting it are unmarked. The union bound gives
+$p_e\ge1-2\gamma k_0\ge1/2$. Retain $e$ if it is marked, its mark is
+isolated and an independent coin of probability $1/(2p_e)$ succeeds.
+These coins may all be sampled in advance. The retained edges form a
+matching, and the marginal of $e$ is exactly $\gamma w_e$.
+
+\begin{lemma}[Joint probabilities]\label{lem:one}
+For $k$ disjoint specified edges $e_1,\ldots,e_k$, if
+$1000k^2\lambda<1/2$, then
+\begin{equation}\label{eq:joint}
+ \PP(e_1,\ldots,e_k\text{ retained})
+   =\left(\prod_{j=1}^k\gamma w_{e_j}\right)(1+\xi),
+ \qquad |\xi|\le100k^2\lambda .
+\end{equation}
+Write $I_x$ for the indicator that $x$ is uncovered, and
+$I_S=\prod_{x\in S}I_x$. For a set $S$ of $k$ vertices of degrees
+$d_x$,
+\begin{equation}\label{eq:survival}
+ \left|\E I_S-\prod_{x\in S}(1-\gamma d_x)\right|
+                  \le1000\cdot10^k k^2\lambda .
+\end{equation}
+Conditional on retention of a positive-weight edge $f$ disjoint
+from $S$, the same estimate holds with bound
+$10^5\,10^{k+1}(k+1)^2\lambda$ if $1000(k+1)^2\lambda<1/2$.
+\end{lemma}
+
+\begin{proof}
+In the product of marginals an outside edge $g$ meeting $h_g$
+specified edges contributes $(1-2\gamma w_g)^{h_g}$, whereas the
+joint probability needs a single such factor if $h_g>0$. Coins and
+own marks cancel. For positive weights the logarithm of the ratio
+is between zero and
+\[
+ 4\gamma\sum_g\binom{h_g}{2}w_g
+       \le4\gamma\binom{k}{2}k_0^2\lambda\le20k^2\lambda .
+\]
+Here $-\log(1-u)\le2u$ for $0\le u\le1/2$, and a common blocker
+meets a pair with one vertex in each of the two specified edges.
+Exponentiating proves \eqref{eq:joint}, with the zero-weight case
+immediate.
+
+For $T\subseteq S$ expand the probability of covering every vertex
+of $T$. A retained edge covering two of them costs at most
+$\binom{k}{2}\gamma\lambda$ by a union bound. Otherwise the edges
+through the vertices of $T$ are distinct and disjoint and uniquely
+determined by the outcome. Compare the sum in \eqref{eq:joint}
+with the unrestricted product $\prod_{x\in T}\gamma d_x$. For
+$x,y\in T$ distinct, choices through $x$ also containing $y$ have
+weight at most $\lambda$. After fixing a choice through $x$ missing
+$y$, the choices through $y$ meeting it have weight at most
+$k_0\lambda\le7\lambda$. Thus intersections cost at most
+$8\lambda$ per pair in the product, all other factors being at most
+one. Including the error in \eqref{eq:joint} and summing over $T$
+by inclusion-exclusion gives \eqref{eq:survival}.
+
+With $f$ prescribed, divide the joint formula including $f$ by
+$\gamma w_f$. Choices through a vertex of $T$ meeting $f$ cost at
+most $7\lambda$ each in the product. For a double coverage, sum
+\eqref{eq:joint} for $f$ and the covering edge disjoint from it,
+giving at most $2\gamma\lambda$ per pair after division. Thus for
+each $T$ the conditional error is at most
+$(100(k+1)^2+10\binom{k}{2}+7k)\lambda$ before inclusion-exclusion.
+This suffices for the asserted bound.
+\end{proof}
+
+\subsection{The center experiment}
+
+Let $\cH$ be a $D$-regular family of triples with pair degrees at
+most $\mu$. Give each triple weight $1/D$ and take $\lambda=\mu/D$.
+Run independent layers with $\gamma=\rho$ on the entire original
+family. In chronological order accept a retained triple precisely
+when its vertices are all still free. Keep every triple accepted in
+the first layer as a \emph{protected} triple. The other accepted
+triples will be thinned once at the end. Define
+\[
+ u_0=1,\qquad u_{i+1}=u_i-\rho u_i^3,\qquad
+ L_0=\min\{i:u_i\le1/32\}.
+\]
+Since $(1-z)^{-2}\ge1+2z$ for $0\le z<1$, we have
+$u_{i+1}^{-2}\ge u_i^{-2}+2\rho$. Hence $L_0\le2^{16}$ and
+$u_{L_0}>(1-\rho)/32>1/34$.
+
+\begin{lemma}[Centers and free vertices]\label{lem:centers}
+Let $F_i(S)$ be the event that $S$ is free after $i$ layers, before
+the last thinning, and $A_{f,i}$ the event that $f$ is accepted in
+layer $i+1$. For $0\le i<L_0$, $S\cap f=\varnothing$ and $|S|\le6$,
+\begin{equation}\label{eq:layers}
+ \PP(A_{f,i}\cap F_{L_0}(S))=\frac{\rho}{D}
+       \bigl(u_i^3 u_{L_0}^{|S|}+\err(\lambda)\bigr).
+\end{equation}
+Put $q=u_{L_0}+B^{1/2}\lambda$ and $t=1-\rho-q$. One can independently
+thin the unprotected accepted triples to a matching $M$ with
+$\PP(f\in M)=t/D$. With $I_x$ now indicating freedom from both $M$
+and the protected matching, one has
+\begin{equation}\label{eq:centerlaw}
+ \begin{aligned}
+ \E I_x&=q,\qquad 1/40<q<1/30,\qquad t>9/10,\\
+ \E I_S&=q^{|S|}+\err(\lambda),\\
+ \PP(f\in M,\ I_S=1)&=\frac{t}{D}\bigl(q^{|S|}+\err(\lambda)\bigr).
+ \end{aligned}
+\end{equation}
+The middle estimate holds for all $|S|\le6$.
+\end{lemma}
+
+\begin{proof}
+We give the iteration for free sets, including the normalization
+needed for the rare event $A_{f,i}$. At time $h$ track
+$\PP(F_h(S))$, or, when $h>i$, the quantity
+$(D/\rho)\PP(A_{f,i}\cap F_h(S))$ for $S$ disjoint from $f$.
+The latter is at most one because acceptance requires retention.
+The main terms at time $h$ are $c u_h^k$, where $k=|S|$ and $c$
+is $1$ or $u_i^3$ respectively.
+
+To advance from $h$ to $h+1$ require $F_h(S)$, and use
+inclusion-exclusion on the vertices in $S$ covered by newly
+\emph{accepted} triples. Fix a subset $T$ of size $j$. First keep
+just the disjoint choices of one triple through each point of $T$
+meeting $S$ only there. If an earlier acceptance is prescribed, the
+choices must also miss $f$. The sum of their fresh retention
+probabilities is
+\[
+              \rho^j+\varepsilon_T,\qquad
+ |\varepsilon_T|\le10^5\,10^{k+1}(k+1)^2\lambda .
+\]
+Indeed the unrestricted product is $\rho^j$ by regularity.
+The intersection count in Lemma~\ref{lem:one} applies, and excluding
+additional points of $S$ and the three points of $f$ costs at most
+$j(k-1+3)\lambda$ in the product. The part of the coverage event
+omitted because some retained triple hits $S$ twice is bounded by
+$\binom{k}{2}\rho\lambda$ before any old freedom requirements.
+This remains an upper bound after division for a prescribed earlier
+acceptance by independence of the fresh layer and the bound one on
+the divided old mass.
+
+For each disjoint choice the old free set must be enlarged by exactly
+$2j$ vertices. The probability of this old event may depend on the
+choice, but its main term $c u_h^{k+2j}$ does not. The sum of the
+main terms in the expansion is therefore
+\[
+ c\sum_{j=0}^k(-1)^j\binom{k}{j}\rho^j u_h^{k+2j}
+   =c u_h^k(1-\rho u_h^2)^k=c u_{h+1}^k .
+\]
+At the step $h=i$ that introduces the prescribed acceptance, require
+all three points of $f$ in the old free set as well. Factor out
+$\rho/D$ for its fresh retention and make the disjoint-choice count
+conditional on this retention, as in the last part of
+Lemma~\ref{lem:one}. The old set now has $k+2j+3$ vertices and no
+acceptance condition. The calculation gives $u_i^3 u_{i+1}^k$.
+This also explains why the survival factors in the expansion involve
+fresh \emph{retention} together with old freedom.
+
+For explicit error control, going backwards from $k\le6$ replaces
+$k$ by at most $3k+3$ at any step. All sizes are bounded by
+$K_0=12\cdot3^{2^{16}+1}$. In particular $1000(K_0+1)^2\lambda<1/2$.
+At level $h$ use the largest absolute error divided by $\lambda$
+over the sets required at that level, denoted by $E_h$. Each fresh
+sum above is at most two, including in the conditional calculation.
+There are at most $2^{K_0}$ subsets, so
+\[
+ E_0=0,\qquad E_{h+1}\le10^{10(K_0+1)}(1+E_h).
+\]
+Even $L_0(2\cdot10^{10(K_0+1)})^{L_0+1}<B^{1/4}$, as is seen by
+taking two binary logarithms and using
+$\log_2 K_0<4+2(2^{16}+1)$. This proves \eqref{eq:layers} and
+the free-set estimate $u_{L_0}^{|S|}+\err(\lambda)$ before thinning.
+
+Let $a_f/D$ be the probability of acceptance outside the first layer.
+Sum \eqref{eq:layers} with $S=\varnothing$ from $i=1$ to $L_0-1$.
+Since $\rho u_i^3=u_i-u_{i+1}$,
+\[
+             |a_f-(1-\rho-u_{L_0})|\le B^{1/4}\lambda .
+\]
+Thus $a_f\ge t>9/10$ and we may keep each such acceptance with
+probability $t/a_f$, using a separate independent coin per triple.
+The chance of deleting it is at most $2B^{1/2}\lambda$.
+The protected and surviving unprotected marginals sum to
+$(\rho+t)/D$ at each triple. Disjointness and regularity now give
+$\E I_x=1-\rho-t=q$ exactly. The asserted numerical bounds follow
+from $B^{1/2}\lambda<10^{-4}$ and the bounds on $u_{L_0}$.
+
+Conditional on both matchings before thinning, any vertex in $S$
+released by thinning loses its own accepted triple, with probability
+at most $2B^{1/2}\lambda$. The same bound holds conditional on keeping
+a specified accepted $f$ disjoint from $S$, since the coins are
+independent. A union bound over $S$, summation of \eqref{eq:layers},
+and $|q^{|S|}-u_{L_0}^{|S|}|\le |S|B^{1/2}\lambda$ give
+\eqref{eq:centerlaw}.
+\end{proof}
+
+\subsection{The selection experiment}
+
+There are ordinary vertices and a separate set of center vertices.
+A real option $e$ consists of an ordinary set $E$ of size six and
+one center $c$. Suppose the weighted degrees are at most one on the
+ordinary vertices and at most $\beta\le1$ on the centers, with
+$0\le\beta$. Add one singleton of the appropriate weight at each
+vertex to bring these degrees to one and $\beta$, respectively.
+Run one layer with $\gamma=\theta$. Record the retained real options
+and remove all covered vertices, including vertices covered by
+singletons. The survival probabilities are exactly $q=1-\theta$
+on ordinary vertices and $Q=1-\theta\beta$ on centers. We again
+write $I$ for survival indicators. In this experiment $\lambda$
+can be any upper bound on the weighted pair degrees, including
+pairs consisting of a center and an ordinary vertex. A retained
+ordinary singleton will count as a loss.
+
+\subsection{Effects of one resampling}
+
+We need estimates uniform in the original outcome. The individual
+trials are the raw marks, the isolation-thinning coins and, in the
+center experiment, the final independent coins. All are sampled
+even if a particular outcome does not use them. Write $Z_{fj}$ for
+the raw mark on edge $f$ in layer $j$. In the selection experiment
+there is just one layer.
+
+\begin{lemma}[Changed edges]\label{lem:changes}
+Let $\cC_i$ consist of the output edges whose membership changes
+on resampling trial $i$, counting a change of protected status as
+a change. Write $\cS_i=\bigcup_{f\in\cC_i} f$. Then, pointwise,
+\begin{equation}\label{eq:resample}
+ \begin{aligned}
+ |\cS_i|+|\cC_i|&\lesssim1,\\
+ \sum_i\E_i'\ind_{\{v\in \cS_i\}}&\lesssim1 &&\text{for every }v,\\
+ \sum_i\E_i'\ind_{\{f\in\cC_i\}}&\lesssim w_f+\sum_j Z_{fj}
+                     &&\text{for every }f .
+ \end{aligned}
+\end{equation}
+Here $w_f=1/D$ in the center experiment. These bounds apply also
+to its first layer alone.
+\end{lemma}
+
+\begin{proof}
+In one layer a mark change affects isolation only for its own edge
+and for neighboring edges isolated on the side with the mark absent.
+The latter form a matching and there are at most seven. A coin change
+affects just its own edge.
+
+For the second bound first consider one layer and a fixed vertex
+$v$. An isolated marked edge through $v$ is unique. It can be lost
+by a coin change, removal of its mark, or a new neighboring mark.
+The sum of the replacement probabilities for these causes is at
+most $2+14\gamma$. New marks through $v$ have total probability at
+most $2\gamma$. An already marked but nonisolated edge can become
+isolated only by removal of its unique blocker. At most two marked
+edges with at most one blocker pass through $v$, because three
+marks there block one another twice. Each of these two possibilities
+costs at most one. These estimates include the possibility of
+retaining a previously isolated edge by a coin change.
+
+For a change in an earlier layer the retained matching of the
+current layer is fixed. A new difference of acceptance can occur
+only on a retained edge meeting a vertex of a previous difference.
+In particular at $v$ the only possible new edge is the unique
+retained edge there, and the old differences can reach it through
+at most seven vertices. If $A_h$ bounds the largest sum of change
+probabilities at a vertex up to layer $h$, we may take
+$A_{h+1}\le8A_h+10$, starting at zero. The same branching count
+bounds the number of changed edges from a single trial, since each
+vertex of an earlier difference meets at most one new retained edge.
+One may keep layer labels on all differences in this count.
+The final coins can only suppress earlier differences or change
+one accepted edge by resampling its own coin. At a given vertex
+there is at most one such accepted edge. The bound on $L_0$ now
+proves the first two assertions with the allowance in
+Section~\ref{sec:constants}.
+
+Finally fix the original outcome and an edge $f$. If some $Z_{fj}=1$,
+use the second bound at any vertex of $f$, since every change of $f$
+puts that vertex in $\cS_i$. If all $Z_{fj}=0$, $f$ was absent and
+can enter only by resampling one of its own marks to one. The sum
+of these probabilities is $\sum_j 2\gamma w_f\lesssim w_f$.
+This gives the last line without any conditioning on isolation.
+\end{proof}
+
+For later use, if a change of $F$ has norm at most
+$\sum_{v\in \cS_i}a_v$ with $a_v\ge0$ fixed at the original outcome,
+then Cauchy--Schwarz and \eqref{eq:resample} give
+\[
+        V(F)\le\sup_i |\cS_i|\sum_v a_v^2
+                    \sum_i\E_i'\ind_{\{v\in \cS_i\}}\lesssim\sum_v a_v^2 ,
+\]
+where the supremum also ranges over replacements. If the bound on
+the change includes $\sum_{f\in\cC_i}|c_f|$ for deterministic $c_f$,
+the extra contribution, up to a constant, is
+\[
+             \sum_f w_fc_f^2+\sum_{f,j}Z_{fj}c_f^2 .
+\]
+The random sum uses independent indicators and its mean is at most
+a fixed multiple of $\sum_f w_f c_f^2$. Thus it fits
+\eqref{eq:randomvar} with $b$ a fixed multiple of $\max_f|c_f|$,
+provided the remaining terms have a deterministic bound included
+in $v$. In particular, for any fixed set of $h$ triples the number
+retained in the first layer differs from $\rho h/D$ by at most
+a constant times $\sqrt{mh/D}+m$, except with probability $2e^{-m}$.
+
+\section{Centering the surviving choices}\label{sec:center}
+
+For either experiment we define prospective weights $l_E$ on labeled
+ordinary sets $E$. They include the requirement on the center. The
+weight used on an available set is $l_E I_E$. For concentration of
+a degree we omit its root from the survival test, defining
+\begin{equation}\label{eq:rows}
+ \begin{aligned}
+ r_x&=\sum_{E\ni x}l_E I_{E\setminus\{x\}}-1,\qquad d_x=I_x r_x,\\
+ L_{xy}&=\sum_{E\supseteq\{x,y\}}l_E I_{E\setminus\{x\}}
+                          \quad(x\ne y),\qquad L_{xx}=0 .
+ \end{aligned}
+\end{equation}
+In particular $L_{xy}$ contains $I_y$ for $y\ne x$. The variable
+$r_x$ can be estimated without a jump of order one when the root is
+covered. For a linear combination across many roots we use $d$
+instead. Its mean must vanish exactly, since the polynomial applied
+to it will have no useful absolute row sum bound. This is why the
+weights below use actual joint probabilities.
+
+Throughout Sections~\ref{sec:center} and~\ref{sec:correct} we assume
+$\lambda\le X^{-48000}$. By \eqref{eq:survival} and
+\eqref{eq:centerlaw}, the denominators used below are positive.
+Indeed the free-set main terms involve at most seven factors of at
+least $1/40$, after taking out the center marginal in
+\eqref{eq:centerlaw}.
+
+\begin{proposition}[Mean matrix]\label{prop:mean}
+In each experiment there are prospective weights and a deterministic
+symmetric matrix $A$ with nonnegative entries at most $\err(\lambda)$
+and row sums at most five such that $P=\Id+A$ has spectrum in $[0,6]$
+and
+\begin{equation}\label{eq:means}
+ \E d=0,\qquad |\E r_x|\lesssim\lambda,\qquad
+              \sum_y|\E L_{xy}-A_{xy}|\lesssim\lambda .
+\end{equation}
+At every outcome $|r_x|\lesssim1$, the row and column sums of $L$
+are bounded by a constant, and $L_{xy}\lesssim\lambda$.
+\end{proposition}
+
+\begin{proof}
+\emph{Selection.}
+For a real option $e=E\cup\{c\}$ take
+\[
+             l_E=\frac{q w_e I_c}{\E[I_E I_c]} .
+\]
+For an ordinary singleton take $l_E=w_e$. Ignore center singletons
+in these rows, and put
+\[
+                P=\sum_e w_e\ind_E\ind_E^{\tr}
+\]
+with column indicators of the ordinary parts. Singleton
+supplementation makes the diagonal one. This matrix is positive
+semidefinite and has row sums at most six, so its eigenvalues are at
+most six by taking a largest coordinate of an eigenvector in absolute
+value. The off-diagonal bounds are the pair degree bounds.
+For every option the mean with all flags is $q w_e$. Thus
+$\E d_x=q\sum_{e\ni x}w_e-q=0$. Omitting $I_x$ for $x\in E$
+gives $w_e(1+\err(\lambda))$ in expectation, by taking the ratio
+of \eqref{eq:survival} for the two sets, with main terms $q^5 Q$
+and $q^6 Q$ for real options. Each discrepancy enters at most five
+positions of the row. This proves \eqref{eq:means}. Ignoring the
+flags gives the deterministic bounds since $l_E\lesssim w_e$.
+
+\emph{Centers.}
+All vertices of $\cH$ are ordinary. Put $N_{xx}=0$ and, for $x\ne y$,
+let $N_{xy}$ be the number of triples through $x,y$ divided by $D$.
+Then $N$ has row sum two and
+$\Id+N=D^{-1}\sum_{f\in\cH}\ind_f\ind_f^{\tr}$. Define
+\begin{equation}\label{eq:matrix}
+ A=\tfrac12(N+N^3),\qquad
+ P=\tfrac12(\Id+N)(N^2-N+2\Id).
+\end{equation}
+The eigenvalues of $N$ lie in $[-1,2]$. The polynomial
+$1+(s+s^3)/2$ is increasing there from zero to six and
+$(s^2-s+2)/2\ge7/8$ by completing the square. In particular
+$b^{\tr}(\Id+N)b\le(8/7)b^{\tr}P b$ for every real vector $b$.
+The row sums of $A$ are five and $(N^3)_{xy}\le4\lambda$ since
+$N^2$ has row sums four. The diagonal of $A$ may be positive.
+
+A prospective star has a center triple $f$ and an arm $g_a$ through
+each $a\in f$. Require $g_a\cap f=\{a\}$ and require the three
+sets $g_a\setminus\{a\}$ to be pairwise disjoint. Denote their union
+by $E$ and keep $f$ and its arms as the label. Set
+\begin{equation}\label{eq:starweight}
+ l_E=\frac{q\,\ind_{\{f\in M\}}}{2D^4\PP(f\in M,\ I_E=1)} .
+\end{equation}
+Its nonzero value is $(1+\err(\lambda))/(2tq^5D^3)$ by
+\eqref{eq:centerlaw}.
+
+Before imposing distinctness there are $2D^4$ choices rooted at a
+leaf $x$. Choose its arm, one of the other two points as the
+attachment $a$, the center triple through $a$, then one arm at each
+of the other two center points. In this count repeated leaves are
+counted by position. Each new triple through a given point has at
+most $\mu$ choices per previously forbidden point, so the fraction
+of malformed choices is $\err(\lambda)$. If $n_x$ valid choices
+remain, add a prospective singleton at $x$ of weight
+$1-n_x/(2D^4)$. This lies in $[0,\err(\lambda)]$. Each valid star
+has mean weight $q/(2D^4)$ with all leaves tested. Consequently
+$\E d_x=0$ exactly. With $x$ omitted, \eqref{eq:centerlaw} gives
+mean weight $(1+\err(\lambda))/(2D^4)$ per star.
+
+For the other leaves in the unrestricted rooted count, the partner
+of $x$ on its arm has distribution $N_x/2$, where subscripts on
+matrices denote rows. The attachment also has distribution $N_x/2$.
+Given this point, the two further center points have expected
+counting row given by $N$, and likewise for the two leaves at each
+of those points. The four further leaves therefore have expected
+counting row $(N^3)_x/2$. This gives $A_x$. Deleting malformed
+choices changes the row in absolute sum by at most five times
+their fraction, including the loss of any diagonal entry. The
+relative errors of the valid weights contribute $\err(\lambda)$
+more, proving \eqref{eq:means}.
+
+For a fixed matching of centers there are at most $2D^3$ stars
+through a leaf, since its attachment determines the center if present.
+For $j$ distinct specified leaves let $n_j$ count the stars through
+them with center in this matching. We have
+\begin{equation}\label{eq:stars}
+ n_2\lesssim D^2,\qquad n_3\lesssim D,\qquad n_4\lesssim D,\qquad
+ n_5\lesssim1,\qquad n_6\lesssim1 .
+\end{equation}
+Indeed, assign the leaves to positions in at most $6!$ ways, fixing
+an order on each center. If an arm contains a specified pair, there
+are at most $\mu$ choices for it. Its third point determines the
+matching center. Each further occupied arm has at most $\mu$ choices
+and each empty one at most $D$. There are at least $\lceil j/2\rceil$
+occupied arms. If no arm has a pair, $j\le3$ and the first leaf has
+at most $2D$ choices to determine the center, leaving $j-1$
+occupied arms and $3-j$ empty arms. These counts give
+\eqref{eq:stars}. For a fixed center and one leaf there are at most
+$3\mu D^2$ stars, by specifying the attachment first.
+Multiplication by the bound on \eqref{eq:starweight} gives the
+deterministic assertions. For column sums, ignore all leaf flags
+and use the same rooted count at the column vertex.
+\end{proof}
+
+\subsection{A variance estimate in the incidence form}
+
+A coordinatewise degree estimate alone would give insufficient
+control near the kernel of $P$. We show that the test vector enters
+the principal term of the deviation through the quadratic form of
+$P$. For a set $U$ write $b(U)=\sum_{x\in U}b_x$.
+
+\begin{proposition}[Projection estimate]\label{prop:projection}
+For each fixed real column $b$ on the ordinary vertices, in either
+experiment, except with probability at most $2e^{-m}$,
+\begin{equation}\label{eq:projection}
+ |b^{\tr}d|\lesssim
+ \sqrt m\left(\sqrt{b^{\tr}P b}+\lambda\norm b_2\right)
+                    +m\norm b_\infty .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The scalar in question has mean zero by \eqref{eq:means} and equals
+\[
+               \sum_E l_E I_E b(E)-\sum_x I_x b_x .
+\]
+In the second sum a change is a signed sum of entire changed edges,
+using only their ordinary parts. Indeed the covered indicator at a
+vertex is the sum of the output edge indicators there, by disjointness.
+This observation retains cancellation among coordinates of $b$.
+
+In selection, changing survival at $v$ in the first sum costs at most
+a constant times $\sum_{e\ni v}w_e|b(E)|$, including $v$ a center.
+Cauchy--Schwarz and the vertex degree bound give
+\[
+ \sum_v\left(\sum_{e\ni v}w_e|b(E)|\right)^2
+        \le7\sum_e w_e b(E)^2=7b^{\tr}P b .
+\]
+For the second sum use the changed-edge bound following
+\eqref{eq:resample} with $c_e=b(E)$, taking $b(\varnothing)=0$.
+This gives \eqref{eq:randomvar} with $v\lesssim b^{\tr}P b$
+and coefficient bound $|c_e|\le6\norm b_\infty$.
+
+In the center experiment set
+\[
+ a_v=D^{-1}\sum_{g\ni v}|b(g)|,\qquad
+ \sum_v a_v^2\le \frac3D\sum_g b(g)^2
+                   =3b^{\tr}(\Id+N)b .
+\]
+Here and below $g$ ranges over original triples. The identity
+\[
+                    b(E)=\sum_{a\in f}b(g_a)-b(f)
+\]
+allows all costs to be estimated using sums on triples. First change
+free flags with the original matching $M$ fixed, then change the
+center indicators. Toggling a center $f$ costs at most a constant
+times $|b(f)|+\sum_{v\in f}a_v$, by summing over at most $D^3$
+arm choices with weights $\lesssim D^{-3}$ and fixing one arm at
+a time. The $a_v$ costs are vertex costs in \eqref{eq:resample}.
+
+For the flag change at a leaf $x$, write $f(v)$ for the center in
+$M$ containing $v$ when present and $c_v=|b(f(v))|$, with absent
+terms zero. The cost is at most a constant times
+\begin{equation}\label{eq:leafcost}
+ a_x+\sum_v N_{xv}\left(c_v+\sum_{u\in f(v)}a_u\right)
+                           +\lambda |b_x| .
+\end{equation}
+Indeed, fixing the arm at $x$ gives at most two attachments and
+$D^2$ completions for each, giving $2a_x$ up to a fixed weight
+factor for the sum on this arm. For a given attachment $v$, there
+are $DN_{xv}$ root arms. Summing the other arms gives their averages
+at the remaining center points, and the center sum costs $c_v$.
+The last term accounts for the artificial singleton.
+
+The matrix $N$ has operator norm at most two. The map
+$a\mapsto(\sum_{u\in f(v)}a_u)_v$ has norm at most three by
+disjointness, and $\sum_v c_v^2=3\sum_{f\in M}b(f)^2$.
+Thus the squared norm of \eqref{eq:leafcost} over $x$ is at most
+a constant times
+\[
+ b^{\tr}(\Id+N)b+\lambda^2\norm b_2^2+\sum_{f\in M}b(f)^2 .
+\]
+The last sum is bounded pointwise by $\sum_{f,j}Z_{fj}b(f)^2$,
+since a center was marked. The same random sum and the deterministic
+term $D^{-1}\sum_f b(f)^2$ bound the contributions of the
+$|b(f)|$ costs from both sums in the scalar, by \eqref{eq:resample}.
+This includes changes of protected triples. Finally,
+\[
+ \E\sum_{f,j}Z_{fj}b(f)^2=2\rho L_0\, b^{\tr}(\Id+N)b
+                      \lesssim b^{\tr}P b ,
+\]
+where the inequality uses \eqref{eq:matrix}.
+Since $|b(f)|\le3\norm b_\infty$, \eqref{eq:randomvar} holds with
+$v\lesssim b^{\tr}P b+\lambda^2\norm b_2^2$ and the required
+coefficient bound. In both experiments \eqref{eq:tail} with
+$\ell=m$ proves \eqref{eq:projection}.
+\end{proof}
+
+\section{Correcting the weights}\label{sec:correct}
+
+If we subtract from the weight of each available option a fraction
+equal to the sum of potentials $u_y$ on its ordinary vertices, the
+degree at a surviving $x$ changes by $-(1+r_x)u_x-L_xu$.
+Taking $u=r$ removes the original error to first order at $x$,
+but leaves the contribution of its neighbors. We shall subtract
+a second term from $r$ to compensate for this contribution.
+The main point is to replace the two resulting random row products
+by deterministic matrix actions on $d$. The row, the indicator of
+survival and the degree error all use the same trials.
+
+\subsection{Changes in rows}
+
+Norms of matrices without a subscript are Euclidean operator norms.
+We use $\delta_i$ as in Section~\ref{sec:prob}. For a vector or
+matrix row the subscript on $\norm{\cdot}_p$ denotes the usual
+$\ell^p$ norm.
+
+\begin{lemma}\label{lem:row}
+For each fixed $x$, let $B_i(x)=\norm{\delta_i L_x}_1+|\delta_i r_x|$.
+Uniformly in the original outcome,
+\begin{equation}\label{eq:rowchange}
+ \begin{aligned}
+ B_i(x)&\lesssim\lambda,&\qquad
+             \sum_i\E_i'B_i(x)&\lesssim1,\\
+ \norm{\delta_i d}_1&\lesssim1,&
+             \sup_y\sum_i\E_i'|\delta_i d_y|&\lesssim1 .
+ \end{aligned}
+\end{equation}
+The first line also holds for the changes of the row $(A_{xy}I_y)_y$.
+For any column $v$ fixed at the original outcome,
+\begin{equation}\label{eq:rough}
+                 \sum_i\E_i'|v^{\tr}\delta_i d|^2\lesssim\norm v_2^2 .
+\end{equation}
+Moreover $V(r_x)\lesssim\lambda$ and $\mn{r_x}{m}\lesssim m\sqrt\lambda$.
+\end{lemma}
+
+\begin{proof}
+In selection change the survival flags individually. The flag at $x$
+does not enter the row. For $v\ne x$, including a center, its change
+costs at most a constant times the pair degree at $x,v$ since each
+option enters at most five row positions besides the degree sum.
+These costs are $\lesssim\lambda$, and sum to a constant over $v$
+for fixed $x$ or over $x$ for fixed $v$, by rank and vertex degrees.
+
+For stars first change leaf flags holding the original matching
+fixed. Use the sum of the absolute weights through $x,v$ ignoring
+leaf flags. This has the same bounds by \eqref{eq:stars} and the
+one-leaf count. Toggling a center $f$ costs
+$\lesssim\sum_{a\in f}N_{xa}$, since the root arm through $x,a$
+has $DN_{xa}$ choices and at most $D^2$ completions. These costs
+sum to a constant over $x$ for each $f$. For fixed $x$ charge them
+to vertices $a\in \cS_i$. Each such vertex belongs to at most two
+toggled centers, one old and one new. Consequently their summed
+conditional cost over $i$ is at most a constant times
+$\sum_a N_{xa}\sum_i\E_i'\ind_{\{a\in \cS_i\}}\lesssim1$.
+
+Thus \eqref{eq:resample} gives the first line of \eqref{eq:rowchange}
+and also $\sum_x|\delta_i r_x|\lesssim1$. The identity $d_x=I_xr_x$,
+the bound on $|r_x|$ and the vertex estimate in \eqref{eq:resample}
+give the second line. The claim for $(A_{xy}I_y)_y$ follows directly
+from the bounds on $A$. Weighted Cauchy--Schwarz gives
+\[
+ |v^{\tr}\delta_i d|^2\le\norm{\delta_i d}_1
+                              \sum_y v_y^2|\delta_i d_y| ,
+\]
+which proves \eqref{eq:rough} on averaging and summing. Finally
+$V(r_x)\le\sup_{i,Z^{(i)}} B_i(x)\sum_i\E_i'B_i(x)\lesssim\lambda$.
+Use \eqref{eq:moment} and \eqref{eq:means} to obtain the last claim.
+\end{proof}
+
+\subsection{Two dependent products}
+
+Write $\mathcal D_x$ for the union of all possible supports of $L_x$
+and the support of $A_x$. For the remainder of this section assume
+$|\mathcal D_x|\le D^{100}$ at every vertex. We verify this condition
+for the iteration in Section~\ref{sec:local}. In the star calculation we also
+take maxima over points reached from this set by at most two further
+triples. The bound $D^{100}$ for those maxima follows directly from
+the rooted construction, as detailed below.
+
+\begin{lemma}[Row products]\label{lem:products}
+Let $T$ be deterministic, with row norms at most $K\sqrt\lambda$
+and entries of absolute value at most $K\lambda$, $K\ge1$.
+For each fixed $x$, except with probability at most $4^{-m}$,
+\begin{equation}\label{eq:smooth}
+                    |(L_x-A_x)T d|\lesssim m^2 K\lambda .
+\end{equation}
+For the row $G$ with entries $G_y=L_{xy}-A_{xy}I_y/q$, except
+with probability at most $4^{-m}$,
+\begin{equation}\label{eq:unsmooth}
+                             |G r|\lesssim m^2\lambda .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The product with $T$.}
+Write $U=(L_x-A_x)T$ and $z=T d$. By \eqref{eq:rowchange},
+\[
+ \norm{\delta_i U}_2\le K\sqrt\lambda\, B_i(x),\qquad
+ V(U)\lesssim K^2\lambda^2,\qquad
+ \norm{\E U}_2\lesssim K\lambda^{3/2},
+\]
+where the last inequality uses \eqref{eq:means}. Hence
+$\mn{U}{m}\lesssim mK\lambda$ by \eqref{eq:moment}. For $z_y$,
+\eqref{eq:rough} gives $V(z_y)\lesssim K^2\lambda$ and
+$\E z_y=0$. Thus $\mn{z_y}{m}\lesssim mK\sqrt\lambda$.
+Also $|\delta_i z_y|\le K\lambda\norm{\delta_i d}_1\lesssim K\lambda$.
+
+In $Ud$ first change $d$ holding $U$ fixed, then change the row,
+using $z$ at the new outcome. By \eqref{eq:rough} and
+$\sum_i\E_i' B_i(x)^2\lesssim\lambda$,
+\[
+ \sqrt{V(Ud)}\lesssim\norm U_2+
+        \sqrt\lambda\left(\max_{y\in\mathcal D_x}|z_y|+\err(K\lambda)\right).
+\]
+This has $m$-norm $\lesssim mK\lambda$ by the maximum estimate in
+Section~\ref{sec:prob}. Since $\E z_y=0$, \eqref{eq:cov} gives
+\[
+ |\E[Ud]|\le\sum_y|\Cov(L_{xy},z_y)|
+       \lesssim K\lambda\sum_i\E\norm{\delta_iL_x}_1
+       \lesssim K\lambda .
+\]
+Equation~\eqref{eq:moment} and Markov's inequality prove
+\eqref{eq:smooth}.
+
+\medskip
+\noindent\emph{An auxiliary estimate for the second product.}
+The bound on an individual coordinate change of $r_y$ is small,
+but summing absolute changes against $|G_y|$ would lose a square
+root. We first preserve the signs by multiplying $G$ into the
+matrix of flag derivatives. From \eqref{eq:means},
+$\E I_y=q$, Proposition~\ref{prop:mean} and \eqref{eq:rowchange},
+\begin{equation}\label{eq:grow}
+ \begin{aligned}
+ \norm G_1&\lesssim1,\qquad \norm G_\infty\lesssim\lambda,\qquad
+                         \norm{\E G}_1\lesssim\lambda,\\
+ \norm{\delta_iG}_1&\lesssim\lambda,\qquad
+                         \sum_i\E_i'\norm{\delta_iG}_1\lesssim1 .
+ \end{aligned}
+\end{equation}
+
+In selection let $Y_{yv}$ be the formal partial derivative of
+$r_y$ with respect to $I_v$, treating all ordinary and center flags
+as separate variables. The expression for $r_y$ is multilinear
+and $Y_{yy}=0$. In the center experiment put
+$S_a=\ind_{\{a\in\bigcup M\}}$ and use two matrices
+\begin{equation}\label{eq:aux}
+ Y_{ya}=\frac1D\sum_{g=\{y,a,z\}}I_z,\qquad
+ W_{yz}=\frac1D\sum_{g=\{y,a,z\}}S_a .
+\end{equation}
+The two displayed indices in each entry are fixed, the remaining
+vertex ranges over completing triples counted with labels, and the
+diagonals vanish. In the next calculation $Y$ denotes any one of
+these matrices, including $W$.
+
+All entries have magnitude $\lesssim\lambda$ and absolute row and
+column sums are $\lesssim1$. Let $C_{yvu}$ be the sum of the
+absolute coefficients of terms of $Y_{yv}$ containing flag $u$,
+with other flags set to one. This bounds the effect of changing
+that flag even at intermediate configurations. In selection the
+coefficients come from edges through the three distinct vertices
+$y,v,u$, with weights $q w_e/\E[I_E I_c]$. In \eqref{eq:aux}
+they are the multiplicities of $\{y,v,u\}$ divided by $D$.
+Consequently
+\begin{equation}\label{eq:coeff}
+ \sum_{v,u}C_{yvu}\lesssim1,\qquad
+ \sum_y C_{yvu}\lesssim\lambda,\qquad
+ \sum_u C_{yvu}\lesssim\lambda,\qquad
+ \sum_v C_{yvu}\lesssim\lambda .
+\end{equation}
+Indeed the first sum counts boundedly many positions per incident
+edge and the other three use a fixed pair. In particular, by
+\eqref{eq:resample} the sum over $i$ of the conditional expected
+absolute changes of a fixed entry is $\lesssim\lambda$. The
+absolute row sum of changes under any one resampling is also
+$\lesssim\lambda$, since only boundedly many flags change.
+
+We claim that $\mn{GY}{m}\lesssim m\lambda$. For the expectation,
+$\norm{(\E G)(\E Y)}_1\lesssim\lambda$ by \eqref{eq:grow}.
+Applying the vector form of \eqref{eq:cov} to $G_y$ and the entire
+row $Y_y$ gives
+\[
+ \sum_{y,v}|\Cov(G_y,Y_{yv})|
+       \lesssim\lambda\sum_{i,y}\E|\delta_iG_y|\lesssim\lambda .
+\]
+In particular the sum over the column index is taken before using
+the uniform row difference bound.
+
+For the variance of the auxiliary vector, split the change into
+$(\delta_iG)Y(Z^{(i)})$ and $G\delta_iY$.
+Every row of the new matrix has Euclidean norm $\lesssim\sqrt\lambda$
+by its entry and absolute sum bounds. Thus the first contribution
+to the sum of squares is $\lesssim\lambda\sum_i\E_i'
+\norm{\delta_iG}_1^2\lesssim\lambda^2$. Put
+\[
+                    B_{vu}=\sum_y |G_y| C_{yvu}.
+\]
+By \eqref{eq:grow} and \eqref{eq:coeff},
+$\max_{v,u}B_{vu}\lesssim\lambda^2$ and
+$\sum_{v,u}B_{vu}\lesssim1$, so $\sum_{v,u} B_{vu}^2\lesssim\lambda^2$.
+The $v$th coordinate of $G\delta_iY$ is bounded by
+$\sum_{u\in \cS_i} B_{vu}$, also for $W$ since a change of $S_a$
+requires a changed center containing $a$. Cauchy--Schwarz and
+\eqref{eq:resample} bound the second contribution by
+\[
+ \sum_i\E_i'\sum_v\Bigl(\sum_{u\in \cS_i}B_{vu}\Bigr)^2
+                    \lesssim\sum_{v,u} B_{vu}^2\lesssim\lambda^2.
+\]
+This proves the claim by \eqref{eq:moment}. We shall also use the
+following consequence for intermediate configurations. The sum of
+squares over resamplings of costs bounded by a constant times
+$\sum_{v,u\in \cS_i}B_{vu}$ is $\lesssim\lambda^2$. Indeed there are
+boundedly many ordered pairs per change, and
+$\sum_i\E_i'\ind_{\{v,u\in \cS_i\}}\lesssim1$ for each pair.
+
+\medskip
+\noindent\emph{Changing the degree vector in selection.}
+Hold $G$ at the original outcome and change the flags one at a time.
+The change for flag $u$ is the signed $u$th entry of $GY$ at the
+intermediate flags. Its difference from the signed original entry
+is at most $\sum_{v\in \cS_i}B_{uv}$ by changing back the earlier
+flags individually. The original entries are summed in square by
+\eqref{eq:resample}, and the intermediate errors by the preceding
+ordered-pair estimate. This gives
+\begin{equation}\label{eq:selectiondiff}
+ \left(\sum_i\E_i'|G\delta_i r|^2\right)^{1/2}
+                             \lesssim\norm{GY}_2+\lambda .
+\end{equation}
+The right side has $m$-norm $\lesssim m\lambda$.
+
+\medskip
+\noindent\emph{Changing the degree vector for stars.}
+Here a change can regroup vertices into different centers. To expose
+the dependence on that grouping, form the product of the three arm
+sums before excluding collisions. For $a$ an original vertex put
+\begin{equation}\label{eq:approx}
+ \begin{aligned}
+ J_a&=\frac1D\sum_{g=\{a,i,j\}}I_i I_j,\\
+ \widetilde r_y&=-1+\frac{1}{2tq^5}
+          \sum_{f\in M}\sum_{a\in f}Y_{ya}
+                     \prod_{b\in f\setminus\{a\}}J_b .
+ \end{aligned}
+\end{equation}
+In $J_a$ each triple occurs once, with the other two points unordered.
+We first show that
+$\norm{r-\widetilde r}_\infty\lesssim\lambda$ at every actual
+outcome. By the rooted count the uniform relative error in
+\eqref{eq:starweight} costs $\err(\lambda)$ per row, as does dropping
+the singleton. A root arm $\{y,a,z\}$ with $a$ in a center may meet
+that center again. If $y$ is in this center the total normalized
+contribution is bounded by a constant times
+$\sum_{a\in f(y)}N_{ya}\lesssim\lambda$. If $z$ is in it then $I_z=0$.
+For a valid root arm, choose the other two arms in turn. At each
+step at most eight other vertices of the configuration are forbidden,
+excluding at most $8\mu$ triples through the attachment. The lost
+fraction of the unrestricted completions is at most $16\mu/D$,
+even upon bounding every remaining flag by one. The total normalized
+root arm sum is bounded by $\sum_a N_{ya}=2$. This proves the
+approximation. We use it for the product itself, so its uniform
+error need never be summed over resamplings.
+
+To estimate $G\delta_i\widetilde r$, regard the $J$ factors, the
+matrix $Y$ and the matching as three arguments in \eqref{eq:approx}.
+Change them in that order. In the following bounds $Y,W,G$ without
+a qualification are evaluated at the original outcome.
+
+\begin{enumerate}
+\item
+A free flag $I_u$ changes $J_b$ by at most $N_{bu}$. Since each
+$J_b$ lies in $[0,1]$, telescoping the products bounds the cost
+for this flag by a constant times
+\[
+                       \sum_b N_{bu}\sum_{a\in f(b)}|(GY)_a| ,
+\]
+with unmatched terms zero. The vector of these bounds over $u$
+has Euclidean norm $\lesssim\norm{GY}_2$, by the norm of $N$ and
+the disjoint triples of $M$. We are still using the original $Y$.
+
+\item
+For the change of $Y$, the matching is still the original one but
+the $J$ factors have their new values $J'_b$. Write
+$\nu_{yau}$ for the multiplicity of the triple $\{y,a,u\}$ divided
+by $D$, zero for repeated indices. Up to the common factor
+$1/(2tq^5)$, the coefficient of the change of $I_u$ is
+\[
+ q^4(GW)_u+
+   \sum_{y,a}G_y\nu_{yau} S_a
+    \left(\prod_{b\in f(a)\setminus\{a\}}J'_b-q^4\right),
+\]
+where terms with $S_a=0$ are omitted. The first term uses a common
+value $q^4$ at every center. To estimate the remainder, note that
+$\E J_b=q^2+\err(\lambda)$ by \eqref{eq:centerlaw} for two points,
+and $V(J_b)\lesssim\sum_v N_{bv}^2\lesssim\lambda$ by
+\eqref{eq:resample}. Consequently
+\[
+                 \mn{J_b-q^2}{m}\lesssim m\sqrt\lambda .
+\]
+Let $Z_*=\max_b |J_b-q^2|$ over all possible positions here, before
+resampling. Each $y$ is at distance at most three from $x$ in
+the graph joining points of triples, and $b$ is reached from $y$
+by at most two more triples. This gives at most $(2D+1)^5<D^{100}$
+positions, so $\mn{Z_*}{m}\lesssim m\sqrt\lambda$.
+One resampling changes each $J_b$ by $\lesssim\lambda$, using
+\eqref{eq:resample} and the pair bound. Thus the absolute error in
+the product is at most $2(Z_*+\err(\lambda))$.
+The coefficients $\sum_y|G_y|N_{yu}$ have sum $\lesssim1$ over $u$
+and maximum $\lesssim\lambda$. Their Euclidean norm is
+$\lesssim\sqrt\lambda$, which bounds the remainder in the required
+sum of squares after multiplication by the product error.
+
+\item
+Finally toggle whole center triples. In $G\widetilde r$ the cost
+of toggling $f$ is bounded by a constant times
+$\sum_{a\in f}|(GY')_a|$, where $Y'$ uses the new flags.
+Each $a$ belongs to $\cS_i$ and occurs in at most two toggled centers.
+Replacing $(GY')_a$ by $(GY)_a$ costs at most
+$\sum_{u\in \cS_i}B_{au}$ for that point. The ordered-pair bound
+after \eqref{eq:coeff} applies. This step permits two different
+groupings even if the set of points in centers is unchanged.
+\end{enumerate}
+
+Applying \eqref{eq:resample} to the single-vertex costs and the
+ordered-pair estimate to the last errors gives
+\[
+ \left(\sum_i\E_i'|G\delta_i\widetilde r|^2\right)^{1/2}
+ \lesssim \norm{GY}_2+\norm{GW}_2+\lambda+
+                      \sqrt\lambda\,(Z_*+\err(\lambda)).
+\]
+Its $m$-norm is $\lesssim m\lambda$ by the auxiliary estimate
+for both matrices.
+
+\medskip
+\noindent\emph{Conclusion of the product estimate.}
+Take $r^*=r$ in selection and $r^*=\widetilde r$ for stars.
+At actual outcomes,
+\[
+ |\E r_y^*|\lesssim\lambda,\qquad
+ \mn{r_y^*}{m}\lesssim m\sqrt\lambda,\qquad
+ |\delta_i r_y^*|\lesssim\lambda
+\]
+by \eqref{eq:means}, Lemma~\ref{lem:row} and the uniform
+approximation at both ends of a resampling. From \eqref{eq:cov}
+and \eqref{eq:grow},
+\[
+ |\E[G r^*]|
+   \le \norm{\E G}_1\norm{\E r^*}_\infty+
+                         \sum_y|\Cov(G_y,r_y^*)|
+   \lesssim\lambda^2+\lambda\sum_i\E\norm{\delta_iG}_1
+   \lesssim\lambda .
+\]
+Change $r^*$ first. The contribution to $\sqrt{V(G r^*)}$ has
+$m$-norm $\lesssim m\lambda$ by \eqref{eq:selectiondiff} and its
+star counterpart. Changing $G$ at the new value of $r^*$ adds at
+most a constant times
+\[
+ \sqrt\lambda\left(\max_{y\in\mathcal D_x}|r_y^*|+\err(\lambda)\right),
+\]
+since $\sum_i\E_i'\norm{\delta_iG}_1^2\lesssim\lambda$.
+This has the same $m$-norm bound. Equation~\eqref{eq:moment} now
+gives $\mn{G r^*}{m}\lesssim m^2\lambda$. The error in replacing
+$r^*$ by $r$ is bounded by $\norm G_1\norm{r^*-r}_\infty
+\lesssim\lambda$ pointwise. Markov's inequality proves
+\eqref{eq:unsmooth}.
+\end{proof}
+
+\subsection{A polynomial correction}
+
+In view of \eqref{eq:unsmooth}, the first-order contribution $L_xr$
+is close to $(Ad)_x/q$. To cancel it we would like to solve
+$Pz=Ad/q$ and use $u=r-z$. Small eigenvalues make exact inversion
+undesirable. Proposition~\ref{prop:projection} suggests choosing the
+residual polynomial $h$ so that $\sqrt s\,|h(s)|$ is small on the
+whole spectrum. The normalized Dirichlet kernel does this with loss
+of order $1/R$.
+
+For $0\le s\le6$, set $\cos\phi=1-s/3$, $0\le\phi\le\pi$, and put
+\[
+ h(s)=\frac{1+2\sum_{j=1}^R\cos(j\phi)}{2R+1},
+ \qquad g(s)=\frac{1-h(s)}{s}.
+\]
+The Chebyshev recurrence
+$T_{j+1}(v)=2vT_j(v)-T_{j-1}(v)$, with $T_0=1$ and $T_1(v)=v$,
+gives $T_j(\cos\phi)=\cos(j\phi)$. Thus $h$ is a polynomial of
+degree $R$ and, since $h(0)=1$, $g$ extends to a polynomial of
+degree $R-1$. We use these polynomial values at zero.
+
+\begin{lemma}[Filtered rows]\label{lem:filter}
+For $f=h$ or $g$, the rows of $f(P)A$ have Euclidean norms
+$\lesssim R^2\sqrt\lambda$ and entries of magnitude
+$\lesssim R^2\lambda$. For each $x$, except with probability at most
+$2e^{-m}$,
+\begin{equation}\label{eq:filtered}
+       |(h(P)Ad)_x|\lesssim\frac{\sqrt{m\lambda}}R+mR^2\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Averaging gives $|h|\le1$. Summing the geometric series from $-R$
+to $R$ gives
+\[
+  (2R+1)h(s)=\frac{\sin((R+1/2)\phi)}{\sin(\phi/2)},\qquad
+  \sqrt s\,|h(s)|\le\frac{\sqrt6}{2R+1}
+\]
+since $\sin(\phi/2)=\sqrt{s/6}$, with the quotient interpreted by
+continuity. The addition formula gives
+$|\sin(j\phi)|\le j|\sin\phi|$ by induction. Differentiating on
+the interior and passing to the endpoints gives
+\[
+ |h'(s)|\le\frac{2}{3(2R+1)}\sum_{j=1}^R j^2\le R^2,\qquad
+ |g(s)|\le R^2 .
+\]
+The latter inequality follows by the mean value theorem at zero.
+For $|s-1|\ge1/2$, the supremum bounds give
+$|(f(s)-f(1))/(s-1)|\le4R^2$. On $[1/2,3/2]$ use the derivative
+bound for $h$ and
+$|g'(s)|\le |h'(s)|/s+|1-h(s)|/s^2\le2R^2+8$.
+Thus the polynomial
+$k_f(s)=(f(s)-f(1))/(s-1)$ has supremum at most $10R^2$ on
+$[0,6]$, including its value $f'(1)$.
+
+The row norms follow from $\norm{A_x}_2\lesssim\sqrt\lambda$,
+commutation and the operator norm bound on $f(P)$. For an individual
+entry we need a further factor $\sqrt\lambda$. Use $P-\Id=A$ to
+write
+\[
+               f(P)A=f(1)A+A k_f(P)A .
+\]
+The first term has the required entries and the second is bounded
+entrywise by $10R^2\norm{A_x}_2\norm{A_y}_2$.
+For a row $b^{\tr}$ of $h(P)A$, orthogonal diagonalization gives
+\[
+ \sqrt{b^{\tr}P b}\le\norm{A_x}_2
+               \max_{0\le s\le6}\sqrt s\,|h(s)|\lesssim\sqrt\lambda/R .
+\]
+Use \eqref{eq:projection}, absorbing
+$\sqrt m\,\lambda R^2\sqrt\lambda$ into $mR^2\lambda$, to obtain
+\eqref{eq:filtered}.
+\end{proof}
+
+\begin{proposition}[One correction]\label{prop:correct}
+In either experiment, with $|\mathcal D_x|\le D^{100}$ at every
+ordinary vertex, define
+\[
+ T=g(P)A,\qquad z=T d/q,\qquad u=r-z .
+\]
+On each available option, including ordinary singletons, use weight
+$l_E(1-\sum_{y\in E}u_y)$. There is a bounded number of tests per
+ordinary vertex, each with failure probability at most $10e^{-m}$,
+such that on simultaneous success all positive weights remain
+positive, $\norm u_\infty<X^{-1000}$, and the corrected degree at
+every surviving ordinary vertex differs from one by at most
+\begin{equation}\label{eq:correct}
+              C_\mu\left(\frac{\sqrt{m\lambda}}R+m^2R^4\lambda\right)
+\end{equation}
+for a fixed factor $C_\mu$ as in Section~\ref{sec:constants}.
+In particular for $0<p\le1$, $\lambda\le X^{-48000}$ and
+$p^2\lambda\le X^{-99998}$ this is at most
+\begin{equation}\label{eq:target}
+                          e(p)=X^{-50018}/p .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Test \eqref{eq:smooth} with $K$ a fixed multiple of $R^2$,
+\eqref{eq:unsmooth} and \eqref{eq:filtered} at each row.
+Also test $|r_x|+|z_x|\lesssim mR^2\sqrt\lambda$ using
+Lemma~\ref{lem:row} and the moment estimate for $Td$ in the proof
+of Lemma~\ref{lem:products}. Here $q^{-1}\le40$. The latter bound
+is less than $X^{-1000}$ since $m<2X^{72}$, $R\le2X^{60}$
+and $\sqrt\lambda\le X^{-24000}$. This proves positivity, as
+$|E|\le6$.
+
+At a surviving $x$ the corrected degree minus one is exactly
+\[
+ r_x-(1+r_x)u_x-L_xu=z_x-L_xr+L_xz-r_xu_x .
+\]
+By the definition of $G$ and the two product estimates,
+\[
+ L_xr=(Ad)_x/q+\err(m^2\lambda),\qquad
+ L_xz=(Az)_x+\err(m^2R^2\lambda).
+\]
+Also $|r_xu_x|\lesssim m^2R^4\lambda$. The remaining linear term
+is evaluated without inversion,
+\[
+                 Pz-Ad/q=-h(P)Ad/q ,
+\]
+since $s g(s)=1-h(s)$ identically. This proves \eqref{eq:correct}
+by \eqref{eq:filtered}.
+
+Finally $p\sqrt\lambda\le X^{-49999}$ and
+$p\lambda\le X^{-49999}X^{-24000}=X^{-73999}$.
+After multiplication by $p$ the bound in \eqref{eq:correct} is at most
+\[
+       X^{1/100}\bigl(2X^{-49999-24}
+                       +64X^{-73999+144+240}\bigr)< X^{-50018}.
+\]
+Here the gain $\sqrt m/R\le2X^{-24}$ uses the square root in
+\eqref{eq:tail}. The coarser moment estimate suffices for all the
+quadratic terms.
+\end{proof}
+
+\section{Iteration with prescribed local weights}\label{sec:iterate}
+
+We use the correction first to give weights to all available stars,
+then after each selection to restore the ordinary degrees. There are
+two kinds of vertices that a large matching can miss in this procedure.
+Some survive all selections, and some are removed by singletons.
+We keep track of both for many local weight functions at once.
+
+Let $\Gamma$ join two vertices of the original regular system $\cH$
+when they lie in a common triple. We allow extra indices and
+adjacencies, provided the maximum degree stays at most $10D$.
+Distances and balls in this section refer to $\Gamma$.
+A tracked weight at an index $v$ is a nonnegative function $\tau$
+on the original vertices supported in the ball of radius ten about
+$v$, with $\sum_x\tau(x)\le10D$ and $\max_x\tau(x)\le2X^{100}$.
+
+\begin{proposition}[A matching with local bounds]\label{prop:tracked}
+Let $\cH$ be a $D$-regular family of triples with pair degrees at
+most $\mu$. In the center experiment one may prescribe at most
+$D^{10}$ additional first-layer tests per index, using first-layer
+data within distance ten of that index, each with failure probability
+at most $10e^{-m}$. There is a choice of the center experiment
+passing these tests with the following property.
+
+After this choice, specify at most $D^{10}$ tracked weights per
+index, possibly as functions of the chosen outcome. There is a
+matching $\cM$ containing all protected triples such that, for
+every specified weight,
+\[
+                     \sum_{x\notin\bigcup\cM}\tau(x)<X^{49992}.
+\]
+\end{proposition}
+
+We prove the proposition in the remainder of this section. All
+tests for a single experiment are made with its input fixed.
+The existence of simultaneous choices is justified in
+Section~\ref{sec:local}. This order permits the weight functions
+to depend on which protected triples were obtained.
+
+\subsection{Initial weights and the selection schedule}
+
+Run the center experiment and impose Proposition~\ref{prop:correct}
+at $p=1$, possible since $\mu/D\le X^{-99998}$. Use the free
+vertices as ordinary vertices and create one extra center vertex
+for each $f\in M$. Each available star is a real option with its
+center vertex appended. Divide the corrected weights by $1+e(1)$
+and discard the artificial singletons. The ordinary degrees are
+at most one and at least $1-4e(1)$, since
+$(1-e(1))/(1+e(1))\ge1-2e(1)$ and the discarded weight per vertex
+is $\lesssim\mu/D$. All initial real weights are $\lesssim D^{-3}$.
+
+In addition, impose $|J_a-q^2|\le X^{-1000}$ at every original
+vertex $a$, using the $m$-norm estimate following \eqref{eq:approx}
+with $\lambda=\mu/D$. At a center $f$, ignoring collisions of the
+three arms gives an upper bound by their product. By
+\eqref{eq:starweight} and the bound on the potentials, the total
+weight even before division is at most
+\[
+ (1+X^{-900})\frac{\prod_{a\in f}J_a}{2tq^5}
+       \le(1+X^{-800})\frac q{2t}<\frac1{16}.
+\]
+Here $1/40<q<1/30$ and $t>9/10$ refer to the center experiment.
+This leaves room to treat a center as a resource used at most once.
+
+For selection put
+\[
+ \begin{aligned}
+ q_*&=1-\theta,\qquad p_i=q_*^i,\qquad
+ n=\min\{i:p_i\le X^{-50010}\},\\
+ b_i&=p_i/4+X^{-40000},\qquad
+ Q_i=1-\theta b_i,\qquad H_i=\prod_{\ell<i}Q_\ell .
+ \end{aligned}
+\]
+We have $n\le1+100\cdot50010\log X<X$ by $1-\theta\le e^{-\theta}$,
+and $p_n>q_*X^{-50010}\ge X^{-50011}$. Furthermore
+\[
+ H_i\ge1-\theta\sum_{\ell<n} b_\ell
+       \ge1-\tfrac14-\theta nX^{-40000}>2/3\qquad (i\le n).
+\]
+
+At step $0\le i<n$ supplement with singletons as in the selection
+experiment, with target $\beta=b_i$. Select one layer. Record every
+retained real option and remove its center and its six leaves. A
+retained center singleton disables its center. A retained ordinary
+singleton removes its vertex and records it as uncovered. For the
+surviving options apply Proposition~\ref{prop:correct} with
+$q=q_*$ and $p=p_i$, divide by $1+e(p_i)$ and discard all surviving
+singletons. Supplements at the next step are determined afresh.
+
+Let $\eta_i$ bound the largest deficiency of an ordinary degree
+from one before supplementation. The new real degrees are at most
+one. A surviving ordinary singleton has prospective weight its old
+weight, at most $\eta_i$, and the correction increases this by a
+factor at most $1+X^{-900}$. Division costs at most $2e(p_i)$
+in total deficiency, since the corrected degree including the
+singleton was at least $1-e(p_i)$. Thus one may take
+\begin{equation}\label{eq:deficit}
+ \begin{aligned}
+ \eta_0&=4e(1),\qquad
+ \eta_{i+1}=(1+X^{-900})\eta_i+2e(p_i),\\
+ \eta_i&\le500X^{-50018}/p_i<X^{-7}.
+ \end{aligned}
+\end{equation}
+Indeed, multiply by $p_{i+1}$ and use
+$q_*(1+X^{-900})<0.991$ and $0.991\cdot500+2q_*<500$.
+For the strict upper bound use $p_i\ge p_n>q_*X^{-50010}$.
+We next verify that the hypotheses on pair and center degrees
+needed at each step persist.
+
+\subsection{Degrees through several fixed vertices}
+
+Call a specified vertex a pin. For $2\le j\le6$, write $W_j(i)$
+for the maximum total real weight through $j$ distinct ordinary
+pins at the start of step $i$, and put $W_7(i)=0$. Let $V_0(i)$
+be the maximum real center degree and $V_1(i)$ the maximum weight
+through a center and one ordinary pin. We use the same definitions
+after the last step and take empty maxima to be zero. Weights are
+summed over all labels. The counts in \eqref{eq:stars} give
+\[
+ W_j(0)\lesssim D^{-a_j},\qquad
+ (a_2,a_3,a_4,a_5,a_6)=(1,2,2,3,3),\qquad V_1(0)\lesssim D^{-1}.
+\]
+The last bound uses the fixed-center count $3\mu D^2$.
+
+Fix the pins, either $j$ ordinary ones or a single center with
+$j=0$. Suppose the real options through them have old weight $W$
+in total and weight at most $W^+$ through any additional ordinary
+vertex. Let $Y$ be the sum of their old weights requiring all
+ordinary vertices outside the pins to survive. Ignore center survival
+in this sum, even when a center is pinned. This statistic bounds the
+remaining old weight whenever the pins survive. By
+\eqref{eq:survival}, with $\lambda$ an upper bound on all current
+pair degrees,
+\[
+                        \E Y\le(q_*^{6-j}+\err(\lambda))W .
+\]
+Changing an ordinary flag outside the pins costs at most the weight
+through that point and the pins. The costs have sum $(6-j)W$ and
+maximum at most $W^+$. Thus $V(Y)\lesssim WW^+$ by
+\eqref{eq:resample}. With \eqref{eq:tail} in its deterministic
+variance case, we may impose
+\[
+ Y\le(q_*^{6-j}+\err(\lambda))W+\err(\sqrt{mWW^+}).
+\]
+For $j=6$ the statistic is deterministic and the last term vanishes.
+
+On each available real option the joint survival denominator is
+$q_*^6 Q_i+\err(\lambda)$ by \eqref{eq:survival}.
+Under $\lambda\le X^{-48000}$, the potential bound and $Q_i\ge q_*$
+show that the new weight is at most
+$(1+X^{-800})w_e/(q_*^5 Q_i)$. For a fixed factor $C$ covering
+the deviation term including $q_*^{-5}$, use
+\[
+       C\sqrt{mWW^+}\le X^{-5} W+C^2mX^5 W^+/4 .
+\]
+Since $C\le X^{1/100}$ and $m<2X^{72}$, the second coefficient is
+at most $X^{100}$. The errors in the coefficient of $W$, including
+the first term, are at most $X^{-4}q_*^{1-j}$. We conclude that
+\begin{equation}\label{eq:pins}
+ W_j(i+1)\le Q_i^{-1}
+   \bigl((1+X^{-4})q_*^{1-j}W_j(i)+X^{100}W_{j+1}(i)\bigr).
+\end{equation}
+The same inequality holds with $j=0$ and $V_0,V_1$ in place of
+$W_j,W_{j+1}$. In particular this estimate requires no concentration
+of a single center flag.
+
+To relate the two recurrences, fix a center $f$ and a leaf $x$.
+The arm containing $x$ meets $f$ at one of three points $a$.
+There are at most $\mu$ original triples containing $x,a$, hence
+at most $3\mu$ possible partner leaves of $x$ on this arm. Partition
+the options according to that partner. Each part has weight at most
+$W_2(i)$ even if other centers also use the pair. Thus
+\begin{equation}\label{eq:partner}
+                         V_1(i)\le3\mu W_2(i) .
+\end{equation}
+This is a property of the support and holds for every reweighting
+and deletion.
+
+Multiply \eqref{eq:pins} by $H_{i+1}$ to remove the denominator.
+In the expansion for $H_iW_j(i)$, a term starting at level $r=j+k$
+makes $k\le4$ transitions to a lower level. The transition times
+can be chosen in $\binom{i}{k}$ ways. At any intervening level
+$\ell\le r$ the factor $q_*^{1-\ell}$ is at most $q_*^{1-r}$,
+which is at least one. Therefore
+\[
+ H_iW_j(i)\le(1+X^{-4})^i
+      \sum_{r=j}^6 \binom{i}{r-j}X^{100(r-j)}p_i^{1-r}W_r(0).
+\]
+Here $\binom{i}{k}=0$ for $k>i$. The bound
+$(1+X^{-4})^i\le1+2X^{-3}$ follows by summing the geometric
+majorant for the binomial terms, since $i<X$. Use
+$\binom{i}{k}\le X^k$, $H_i>2/3$ and the initial estimates to obtain
+\begin{equation}\label{eq:envelope}
+ W_j(i)\le X\sum_{r=j}^6 X^{110(r-j)}D^{-a_r}p_i^{1-r}
+                           \qquad (2\le j\le6).
+\end{equation}
+
+Put $\lambda_i=\max\{W_2(i),V_1(i),D^{-1}\}$. No two centers
+lie in an option and singletons have no pair degree. Combining
+\eqref{eq:partner} and \eqref{eq:envelope}, a further factor $X$
+covers $3\mu$ and the sum of five terms. The exponents bounding
+$\lambda_i$ and $p_i^2\lambda_i$, respectively, satisfy
+\begin{equation}\label{eq:exponents}
+ \begin{aligned}
+ 2+110(r-2)-100000a_r+50011(r-1)&\le-48000,\\
+ 2+110(r-2)-100000a_r+50011\max\{0,r-3\}&\le-99998 .
+ \end{aligned}
+\end{equation}
+Indeed $0\le-\log_X p_i\le50011$, and the exponents are affine
+in this variable with slopes $r-1$ and $r-3$. Substitution of $r=2,3,4,5,6$ in the first line gives respectively
+$-49987$, $-99866$, $-49745$, $-99624$, and $-49503$.
+In the second line the maximum is $-99998$ at $r=2$.
+The term $D^{-1}$ satisfies both bounds as well. These are exactly
+the hypotheses of \eqref{eq:target}.
+
+For the center degree, multiplying its recurrence by $H_{i+1}$
+and using the initial bound $1/16$ gives
+\[
+ \begin{aligned}
+ V_0(i)
+ &\le \tfrac32(1+2X^{-3})
+       \left(\frac{p_i}{16}
+              +X^{100}\sum_{\ell<i}q_*^{i-1-\ell}V_1(\ell)\right)\\
+ &\le \tfrac32(1+2X^{-3})
+       \left(\frac{p_i}{16}+iX^{100}X^{-48000}\right)< b_i .
+ \end{aligned}
+\]
+For the last inequality the first contribution is less than $p_i/4$
+and the second at most $3X^{101-48000}<X^{-40000}$. The small
+floor in $b_i$ therefore accommodates centers with a few relatively
+heavy late options. The induction starts with the initial counts.
+Applied to any successful prefix, the estimates through its last
+output give the pair bounds and the center bound for the next input.
+All one-step estimates used to extend the prefix concern fresh trials.
+
+\subsection{Tracked weights and losses}
+
+Fix a tracked weight $\tau$ and let $s_i$ be its sum on ordinary
+vertices still present at the start of selection step $i$.
+With the history fixed, the next sum has mean $q_*s_i$ and
+$V(s_{i+1})\lesssim\sum_{x\ \mathrm{present}}\tau(x)^2
+\le2X^{100}s_i$ up to the same fixed factor. By \eqref{eq:tail}
+its upper deviation is $\lesssim\sqrt{m X^{100}s_i}$
+and hence at most $X^{90}\sqrt{s_i}$ with the required probability.
+
+Write $w_i$ for the $\tau$-weight of retained ordinary singletons.
+It is bounded by the weighted sum of their independent raw marks,
+of mean at most $2\theta\eta_i s_i$. By Lemma~\ref{lem:ind}, at
+threshold $4\eta_i s_i+X^{200}$ the upper tail is at most
+\[
+ \exp\left(\frac{2\theta\eta_i s_i-
+                 (4\eta_i s_i+X^{200})\log2}{2X^{100}}\right)
+       \le e^{-X^{100}/4}\le e^{-m}.
+\]
+We may therefore impose
+\begin{equation}\label{eq:tracked}
+ s_{i+1}\le q_*s_i+X^{90}\sqrt{s_i},\qquad
+                       w_i\le4\eta_i s_i+X^{200}.
+\end{equation}
+We claim $s_i\le20 D p_i$ throughout. We have $s_0\le10D$.
+As long as the claim holds, the increase of $s_i/(D p_i)$ in
+one step is at most
+\[
+           \frac{\sqrt{20}\,X^{90}}{q_*\sqrt{Dp_i}}
+                 <\frac{5X^{90}}{\sqrt{Dp_i}}<X^{-2},
+\]
+using $Dp_i\ge X^{49989}$. Summing for fewer than $X$ steps
+closes the induction. By \eqref{eq:deficit} and \eqref{eq:tracked},
+\[
+ s_n+\sum_{i<n}w_i
+   \le20X^{49990}+n(40000X^{49982}+X^{200})<X^{49992}.
+\]
+The estimate includes all vertices lost to ordinary singletons,
+even though they disappeared from the subsequent degree calculations.
+
+\subsection{Locality and simultaneous choices}\label{sec:local}
+
+Index a center by a fixed one of its three original points.
+Any two leaves of an option and its center index are at distance
+at most three from one another in $\Gamma$. Even before fixing the
+matching, a leaf occurs in at most $2D^4$ labeled stars. An index
+can represent at most $D$ possible center triples, each with at most
+$D^3$ choices of arms. In particular there are at most $D^{10}$
+incident options per index. This also gives the support bound for
+$\mathcal D_x$ in Lemma~\ref{lem:products}, since $A$ is supported
+within distance three in both experiments.
+
+Place each edge trial at one of its indices. In a single layer,
+isolation looks only at adjacent edges. In the center experiment,
+determining acceptance in a layer requires earlier freedom at the
+three points of its triple. Following these requirements backwards
+costs at most ten units of distance per layer, including the trials
+for retention and the last thinning. Thus flags are determined
+within distance $10(2^{16}+1)$ there, and within distance $20$
+in a selection experiment. The latter allowance includes a step
+to an incident option, a step to a blocker and the choice of their
+trial indices. Thinning probabilities, joint survival denominators
+and the matrices $A,P$ are fixed numbers once the input of the
+current experiment is fixed.
+
+A polynomial of degree at most $R+1$ in $P$ has support within
+distance $3(R+1)$, by expanding matrix products. The inputs in
+\eqref{eq:rows} require the flags only on incident choices.
+The tests for \eqref{eq:smooth}, \eqref{eq:unsmooth},
+\eqref{eq:filtered}, the bounds on $r,z,J$, the pin estimates
+and \eqref{eq:tracked}, and the prescribed first-layer tests thus
+all use trials within distance $100R$ of their indices. In particular
+the auxiliary moment calculations require no simultaneous tests at
+intermediate configurations. Index a nonempty pin test at its first
+pin. There are at most $2^7$ pin sets per incident option, and a
+test with no options can be omitted. Counting the prescribed tests
+and the tracked weights gives at most $D^{100}$ tests per index.
+
+A ball of radius $h$ contains at most $(11D)^h$ indices.
+Two tests sharing a trial have indices within distance $200R$.
+The maximum dependency degree plus one is at most
+$D^{100}(11D)^{200R}\le D^{1000R}$. Since $m\ge X^{72}$,
+$R\le2X^{60}$ and $\log D<X^{1/10}/10^6$, we have
+\[
+                         40D^{1000R}e^{-m}<1 .
+\]
+Lemma~\ref{lem:lll} thus applies first to the center experiment,
+then separately to each selection experiment with the preceding
+outcomes fixed. No marginal estimate in an experiment conditions
+on the success of other tests in that experiment.
+
+\paragraph{Completion of the proof of Proposition~\ref{prop:tracked}.}
+For each recorded star remove its center triple from $M$ and insert
+its three arms. The leaves were free at the outset of selection, and
+each leaf and each center was used at most once. Different center
+triples are disjoint and the arms retain coverage of every center
+point. Keeping the protected matching and all unused center triples
+therefore gives a matching $\cM$. Its only uncovered vertices were
+still present at the end or were removed by ordinary singletons.
+The preceding bound on $s_n+\sum_{i<n}w_i$ proves the proposition.
+\hfill$\square$
+
+\begin{proof}[Proof of Corollary~\ref{cor:triplematching}]
+Apply Proposition~\ref{prop:tracked} directly to $\cH$, with no
+additional first-layer tests and with the triple-adjacency graph
+$\Gamma$ itself (which has maximum degree at most $2D\le10D$). For
+each vertex $v\in V(\cH)$, prescribe the single tracked weight
+\[
+ \tau_v(x)=
+ \begin{cases}
+  \deg_{\cH}(v,x), & x\ne v,\\
+  0, & x=v.
+ \end{cases}
+\]
+Then $\tau_v$ is nonnegative, supported in the ball of radius one about
+$v$, has maximum at most $\mu<2X^{100}$, and satisfies
+$\sum_{x}\tau_v(x)=2D\le10D$ because each of the $D$ triples through
+$v$ contains two other vertices. Proposition~\ref{prop:tracked} yields
+a matching $\cM$ whose uncovered set $U=V(\cH)\setminus\bigcup\cM$
+satisfies $\sum_{x\in U}\tau_v(x)<X^{49992}=D^{49992/100000}$ for every
+$v\in V(\cH)$. Summing over all $N\ge1$ vertices $v$ and interchanging
+the sums gives
+\[
+ 2D|U|=\sum_{x\in U}\sum_{v\ne x}\deg_{\cH}(v,x)
+      =\sum_{v\in V(\cH)}\sum_{x\in U}\tau_v(x)
+      <ND^{49992/100000},
+\]
+so $|U|<\frac{N}{2}\,D^{-50008/100000}$.
+\end{proof}
+
+\section{The reserve and the final switches}\label{sec:reserve}
+
+We return to the lists in Theorem~\ref{thm:pairs}. Put
+\[
+             r=X^{49999}=D^\alpha,\qquad
+             \pi=r/D,\qquad k=D+\lceil16r\rceil .
+\]
+Trim each list to $k$ pairs and order the two slots of each pair
+arbitrarily. In this section an original incidence refers to these
+lists, before any further deletion. The degree of a slot is the
+number of its occurrences, equivalently the number of incident jobs
+since each list is a matching.
+
+\subsection{Sampling the slots}
+
+The reserve will serve two purposes. Each job needs many pairs
+with just the first slot reserved. At the second slot of such a
+pair we need a supply of other jobs which can move entirely into
+the reserve. For the latter purpose we count over all incident
+jobs at once.
+
+\begin{lemma}[Reserve]\label{lem:reserve}
+There is a set $U$ of slots with the following properties.
+\begin{enumerate}
+\item At each job at most $8r$ pairs meet $U$, at least $r/3$
+pairs have just their first slot in $U$, and at most $X$ pairs
+are wholly in $U$.
+\item At each slot $x$ at most $8r$ incident pairs have their
+other slot in $U$, counting repetitions.
+\item For each slot $x$ of degree at least $D/2$, at least
+$r^2/(100X)$ incident jobs have a pair wholly in $U$ avoiding $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose slots independently with probability $\pi$. At a job, the
+pairs are disjoint so the indicators for any one of the three
+counts in (1) are independent. Since $k<5D/4$, their respective
+means satisfy
+\[
+ k(2\pi-\pi^2)<3r,\qquad
+ k\pi(1-\pi)>2r/3,\qquad k\pi^2\le2r^2/D=2X^{-2}.
+\]
+Lemma~\ref{lem:ind} bounds the first upper tail by
+$e^{3r-8r\log2}\le e^{-r}$ and the second lower tail by
+$e^{-r/12}$. For the third use $h=\lfloor X\rfloor+1$, giving
+$(6X^{-2}/h)^h$. For (2), group occurrences by the other slot.
+They give independent indicators of weights at most $\mu$ and
+total mean at most $r$. The upper tail is at most
+$\exp((r-8r\log2)/\mu)\le e^{-3r/\mu}$.
+
+For (3), fix a slot $x$ as there. In each incident job delete the
+pair through $x$ for this count and take the multiset of all its
+other pairs. There are at least $(D/2)(k-1)\ge D^2/2$ pairs,
+maximum degree at most $D$, and multiplicity at most $\mu$.
+All these pairs avoid $x$. Fix a cut of their slots with at least
+$D^2/4$ crossing occurrences, by the expected size of a uniform
+random cut. This cut is fixed separately for the count at $x$.
+
+Expose the reserve first on the left. The number of crossing pairs
+whose left slot is reserved is a weighted sum with weights at most
+$D$ and mean at least $Dr/4$. It is at least $Dr/8$ except with
+probability $e^{-r/32}$ or less. At each right slot the number of
+these pairs arriving there is a weighted sum on the left with weights
+at most $\mu$ and mean at most $r$, so it exceeds $8r$ with
+probability at most $e^{-3r/\mu}$. There are at most $D(k-1)<2D^2$
+relevant right slots. Conditional on the left-side outcome satisfying
+these two bounds, the right indicators are still independent. The
+number of wholly reserved crossing occurrences has mean at least
+$\pi Dr/8=r^2/8$ and weights at most $8r$. It is at least $r^2/16$
+except with conditional probability at most
+$\exp(-(r^2/8)/(8\cdot8r))=e^{-r/512}$.
+
+For the simultaneous choice, test only the total lower bound
+$r^2/16$ for each such $x$ in addition to (1) and (2). Its
+unconditional failure probability is at most
+\[
+                  e^{-r/32}+2D^2 e^{-3r/\mu}+e^{-r/512}.
+\]
+When (1) also holds each incident job supplies at most $X$
+occurrences to this count. We thus obtain at least $r^2/(16X)$
+distinct jobs, enough for (3). This order of testing avoids any
+conditioning of the cut calculation on the job counts.
+
+All the failure probabilities are less than $D^{-100}$. Indeed
+$r/(512\mu)>120\log D$ and $(6X^{-2}/h)^h\le e^{-X}$ at our
+threshold. Join all three points of each original assignment,
+including its job, in a graph of degree at most $4D$. A test
+uses slots within distance at most four of its index, so two tests
+with a shared trial have indices within distance eight. There are
+at most four tests per index and
+$4D^{-100}\cdot4(5D)^8<1$. Lemma~\ref{lem:lll} proves the claim.
+\end{proof}
+
+\subsection{Regularization and protected choices}
+
+Fix such a $U$ once and for all. Delete pairs meeting it, and trim
+to exactly $D$ pairs per job, possible by Lemma~\ref{lem:reserve}(1).
+Include all nonreserved slots, even if their remaining degree is zero.
+The resulting assignment triples have maximum degree $D$ and pair
+degrees at most $\mu$. Indeed a job and a slot are together at most
+once and two slots have their original multiplicity bound.
+
+Take $3(2D+1)$ disjoint copies of this system. For a vertex $v$
+denote its copies by $v_{a,i}$ with $a\in\{0,1,2\}$ and
+$i\in\mathbb Z/(2D+1)\mathbb Z$. For every $v$ of deficiency
+$b=D-\deg(v)$ add the padding triples
+\[
+            \{v_{0,i},v_{1,i+j},v_{2,i+2j}\}
+       \qquad (i\in\mathbb Z/(2D+1)\mathbb Z,\quad 0\le j<b).
+\]
+For each $j$ these form a matching covering all copies of $v$.
+A pair in two parts determines $j$ modulo $2D+1$ by subtraction,
+using invertibility of two for parts zero and two. Since $b\le D$,
+it determines $j$ and then $i$ uniquely. Padding pairs run between
+copies, whereas all old pairs were within copies. The resulting
+system $\cH$ is $D$-regular with pair degrees at most $\mu$.
+Only slots have positive deficiency, so padding meets no job.
+
+We need to finish the jobs in just one fixed copy. Retain the
+original incidence information in that copy, including deleted
+pairs and the reserved slots as extra indices. Adding these
+adjacencies to the graph of $\cH$ gives maximum degree at most
+$2D+4D<10D$. For each job $f$ with a pair wholly in $U$ fix one
+such pair $P_f$, before choosing the protected matching.
+
+For a job $a$, consider each of its original ordered pairs $(y,x)$
+with $y\in U$, $x\notin U$. Call a triple through $x$ \emph{useful}
+for this choice if it is padding, or if it assigns a job $f$ having
+a fixed $P_f$ with $y\notin P_f$. In the latter case $f\ne a$,
+since the only original pair of $a$ using $x$ has been deleted.
+A protected useful triple will allow us to free $x$ for $a$.
+
+\begin{lemma}[Protected options]\label{lem:protected}
+One may impose first-layer tests in Proposition~\ref{prop:tracked}
+so that for every job $a$ in the fixed copy there are
+\begin{equation}\label{eq:many}
+                         K=\lfloor X^{49995}\rfloor
+\end{equation}
+options, each specifying an original pair $(y,x)$ as above and a
+protected useful triple through $x$. At a given job these triples
+are distinct. For every $a$ and every $z\in U$, at most $X^{100}$
+of its options use $z$ in a replacement pair $P_f$.
+\end{lemma}
+
+\begin{proof}
+There are at least $r^2/(200X)$ useful triples through each such
+$x$. If its original degree is below $D/2$ there are at least
+$D/2$ padding triples. Otherwise Lemma~\ref{lem:reserve}(3) gives
+at least $r^2/(100X)$ incident jobs having a fixed pair. At most
+$8r$ of these pairs contain $y$, by Lemma~\ref{lem:reserve}(2)
+at $y$. Each of the remaining incidences at $x$ either survives
+as a useful triple or can be charged to a distinct padding triple.
+Indeed, if $d$ was the original degree of $x$ and $d'$ its trimmed
+degree, there are $D-d'\ge d-d'$ padding triples through it.
+Since $8r<r^2/(200X)$ the lower bound follows.
+
+For $a$ there are at least $r/3$ different choices of $(y,x)$
+and their second slots are distinct. A triple is counted at most
+three times. The union of the useful triples therefore has size
+$h\ge r^3/(1800X)$. Its protected count has mean $\rho h/D$.
+Use the first-layer consequence of \eqref{eq:resample} to require
+at least half this mean, with failure probability at most $2e^{-m}$.
+In detail, $h/D\ge X^{49996}/1800$ implies
+$X^{1/100}\sqrt{mD/h}<1/100$, so
+\[
+ X^{1/100}\bigl(\sqrt{mh/D}+m\bigr)
+             <(1/100+1/10000)h/D<\rho h/(2D).
+\]
+The half-mean is at least $X^{49996}/72000>K$.
+Keep one witnessing pair for each distinct protected useful triple
+and then any $K$ of the resulting options.
+
+There is one more test before this truncation. Fix $a$ and $z\in U$.
+There are at most $8r$ possible $x$ by
+Lemma~\ref{lem:reserve}(1) and at most $8r$ jobs $f$ with
+$z\in P_f$ by part (2). For each $f,x$ there is at most one
+assignment triple. Thus at most $(8r)^2$ triples could use $z$ in
+a replacement pair. Their independent first-layer raw marks have
+mean at most $64r^2/D<1$ since $2\rho\le1$. With
+$h'=\lfloor X^{100}\rfloor+1$, Lemma~\ref{lem:ind} bounds the
+probability of more than $X^{100}$ such marks by
+$(3/h')^{h'}<e^{-m}$. Every protected choice requires a raw mark,
+so this test suffices for any subsequent truncation.
+
+All incidence data here are fixed. A relevant $z$ is reached from
+$a$ via $x$ and $f$ within distance three. The number of these
+slots and the first count test together is at most
+$1+(11D)^3<D^{10}$. The first-layer trials, including the
+blockers of candidate triples, lie within distance six of $a$.
+These are allowed tests in Proposition~\ref{prop:tracked}.
+\end{proof}
+
+\subsection{Choosing switches simultaneously}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}]
+Use Proposition~\ref{prop:tracked} with the first-layer tests in
+Lemma~\ref{lem:protected}, then fix the $K$ options of
+\eqref{eq:many} at each job.
+An option uses as resources its protected triple and its first slot
+$y$, together with the two slots of $P_f$ when its triple is real.
+For each resource $s$, give each job $a$ in the fixed copy weight
+$\tau_s(a)$ equal to the number of its options using $s$, and give
+all other vertices weight zero. The support is within distance ten
+of the resource, indexing a protected triple at any one of its
+vertices. Indeed $a$ is adjacent to $x$ and $y$, $x$ belongs to
+the protected triple, and the slots of $P_f$ are adjacent to $f$.
+There is at most one weight per reserved slot and at most one per
+protected triple. The latter triples are disjoint.
+
+For a protected triple the weight at a job is at most one by the
+distinctness in Lemma~\ref{lem:protected}. At each of its at most
+three possible slots $x$, Lemma~\ref{lem:reserve}(2) gives at most
+$8r$ incident pairs with reserved partner. The total weight is thus
+at most $24r$. For a reserved slot $z$ there is at most one first
+use per job, since the job's pairs are disjoint and its second
+slot $x$ belongs to at most one protected triple. There are at
+most $X^{100}$ secondary uses per job by Lemma~\ref{lem:protected}.
+The total first use is at most $D$. At most $8r$ jobs $f$ have
+$z\in P_f$, and each has at most one protected assignment which
+can account for at most $24r$ options. Thus
+\[
+        \max_a\tau_z(a)\le1+X^{100}\le2X^{100},\qquad
+        \sum_a\tau_z(a)\le D+192r^2\le10D .
+\]
+All tracked weights satisfy the required bounds. In particular
+their definition uses no future selection trials.
+
+Take the matching $\cM$ supplied by Proposition~\ref{prop:tracked}
+and keep the real assignments in the fixed copy. Call an unassigned
+job there a \emph{hole}. As no padding triple meets a job, these
+are exactly the uncovered job vertices in this copy. For each
+resource fewer than $X^{49992}$ options at the holes together
+use that resource. Choose independently a uniform option at
+each hole. For every pair of specified options at distinct holes
+sharing a resource, forbid the event that both are chosen. Each
+event has probability $K^{-2}$. At most $4K X^{49992}$ events
+involve any given hole, by summing over its options and their at
+most four resources. The maximum dependency degree plus one is at
+most $8K X^{49992}+1$. Since $K\ge X^{49995}/2$, we have
+\[
+                        4(8K X^{49992}+1)<K^2 .
+\]
+Lemma~\ref{lem:lll} gives choices with no shared resource.
+
+For a chosen real switch remove the protected assignment of $f$
+and give $f$ the pair $P_f$. A chosen padding triple may simply be
+dropped. Give each hole its pair $(y,x)$. Its slot $x$ was freed
+by the removal of its protected assignment or was already free
+upon dropping padding. The protected triples are distinct and
+disjoint, so the second slots are distinct and no retained assignment
+uses them. All other new slots are reserved. Within a switch
+$y\notin P_f$, and between switches the resource condition gives
+disjointness. The moved jobs were protected, hence distinct from
+all holes and from one another. Every new pair belongs to its
+original list. This gives the required choice for every job.
+\end{proof}
+
+\section{Scope of the finite checks}\label{sec:checks}
+
+The companion program uses integers and rational numbers. It bounds
+each iterate of the cubic recursion by outward rounding on a dyadic
+grid, checks the power comparisons in the degree and loss estimates,
+and evaluates the affine exponents in \eqref{eq:exponents} at both
+ends of the full interval for $-\log_X p$. The one-step inequalities
+in \eqref{eq:deficit} and \eqref{eq:tracked} are checked as invariant
+bounds. These scalar checks apply uniformly over the indicated
+rounds.
+
+The finite examples test different parts of the construction.
+Enumeration of marks and thinning coins checks the matching law and
+inverse-probability weighting on an overlapping multi-star instance
+with partial singleton supplementation, and verifies common ordinary
+survival, center survival, and exact centering $\E d_x=0$ on a smaller
+completely supplemented selection instance. On cyclic
+triple systems the program counts rooted stars and performs
+disjoint replacements. For the centering algebra of Section~\ref{sec:center},
+the Dirichlet polynomial filter, and the corrected-degree residual
+identity of Section~\ref{sec:correct}, it takes three parts of size five,
+with triples $(i,j,i+j)$ over $\mathbb Z/5\mathbb Z$ and the
+transversal $i=j$ removed. In the test law one center is chosen
+uniformly and the other twelve vertices are free. The program
+checks exact centering, a nonzero correction at surviving vertices,
+and the residual identity for each possible center. This small law
+tests the matrix identities separately from the probabilistic bounds
+for large $D$. Other examples check padding, simultaneous protected
+switches, and finite list-coloring shifts on four vertices, together
+with 22 semantic negative controls. The proof of
+Theorem~\ref{thm:pairs} uses only the star replacements and protected
+switches described above. The concentration estimates, the
+dependent-product bounds and the simultaneous existence arguments for
+arbitrary finite inputs are analytic.
+
+\section*{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{99}
+
+\bibitem{AKS}
+N.~Alon, J.-H.~Kim, and J.~Spencer,
+Nearly perfect matchings in regular simple hypergraphs,
+\emph{Israel J. Math.} \textbf{100} (1997), 171--187.
+
+\bibitem{DP}
+M.~Delcourt and L.~Postle,
+\href{https://doi.org/10.1112/jlms.70660}{Finding an almost perfect
+matching in a hypergraph avoiding forbidden submatchings},
+\emph{J. Lond. Math. Soc.} (2) \textbf{114} (2026), e70660.
+
+\bibitem{Galvin}
+F.~Galvin, The list chromatic index of a bipartite multigraph,
+\emph{J. Combin. Theory Ser. B} \textbf{63} (1995), 153--158.
+
+\bibitem{GK}
+S.~Gould and T.~Kelly, Advancing the R\"odl nibble: new bounds on
+matchings and the list chromatic index of hypergraphs,
+\href{https://arxiv.org/abs/2511.11375}{arXiv:2511.11375} (2025).
+
+\bibitem{HJ}
+R.~H\"aggkvist and J.~C.~M.~Janssen, New bounds on the list-chromatic
+index of the complete graph and other simple graphs,
+\emph{Combin. Probab. Comput.} \textbf{6} (1997), 295--313.
+
+\bibitem{Kahn96}
+J.~Kahn, Asymptotically good list-colorings,
+\emph{J. Combin. Theory Ser. A} \textbf{73} (1996), 1--59.
+
+\bibitem{Kahn00}
+J.~Kahn, Asymptotics of the list-chromatic index for multigraphs,
+\emph{Random Structures Algorithms} \textbf{17} (2000), 117--156.
+
+\bibitem{KKKMO}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+Solution to a problem of Erd\H{o}s on the chromatic index of
+hypergraphs with bounded codegree,
+\emph{Proc. Lond. Math. Soc.} (3) \textbf{129} (2024), e70011
+(\href{https://arxiv.org/abs/2110.06181}{arXiv:2110.06181}).
+
+\bibitem{KKMO}
+D.~Y.~Kang, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+New bounds on the size of nearly perfect matchings in almost regular
+hypergraphs, \emph{J. Lond. Math. Soc.} (2) \textbf{108} (2023),
+1701--1746 (\href{https://arxiv.org/abs/2010.04183}{arXiv:2010.04183}).
+
+\bibitem{MolloyUCSD}
+M.~Molloy,
+\href{https://www.math.ucsd.edu/seminar/improved-bound-list-colouring-conjecture}{An
+improved bound for the List Colouring Conjecture},
+UCSD Combinatorics Seminar, May 21, 2024, talk abstract.
+
+\bibitem{MolloyRSA}
+M.~Molloy,
+\href{https://www.dmg.tuwien.ac.at/rsa2025/}{An improved bound for
+the List Colouring Conjecture},
+Random Structures \& Algorithms, TU Wien,
+\href{https://dmg.tuwien.ac.at/rsa2025/assets/pdfs/RSA2025_Program.pdf}{August 8, 2025},
+conference talk and abstract.
+
+\bibitem{MR}
+M.~Molloy and B.~Reed, Near-optimal list colorings,
+\emph{Random Structures Algorithms} \textbf{17} (2000), 376--402.
+
+\bibitem{Vizing}
+V.~G.~Vizing, On an estimate of the chromatic class of a $p$-graph
+(in Russian), \emph{Diskret. Analiz} \textbf{3} (1964), 25--30.
+
+\bibitem{Wd}
+R.~Wdowinski, Bounded degree graphs and hypergraphs with no full
+rainbow matchings, \emph{European J. Combin.} \textbf{133} (2026),
+104316 (\href{https://arxiv.org/abs/2401.06029}{arXiv:2401.06029}).
+
+\end{thebibliography}
+\end{document}

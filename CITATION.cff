@@ -1,0 +1,42 @@
+cff-version: "1.2.0"
+message: "Please cite the manuscript when using this result or its companion code."
+title: "A sub-square-root error for list edge coloring"
+type: software
+authors:
+  - given-names: "Peiwei"
+    family-names: "Wu"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: "Qian"
+    family-names: "Peng"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - given-names: "Qian"
+    family-names: "Peng"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/zxcipo753/list-edge-coloring-below-square-root"
+license: "MIT"
+keywords:
+  - "list edge coloring"
+  - "list chromatic index"
+  - "rainbow matchings"
+  - "augmenting stars"
+  - "hypergraph matchings"
+  - "nearly perfect matchings"
+preferred-citation:
+  type: unpublished
+  title: "A sub-square-root error for list edge coloring"
+  authors:
+    - given-names: "Peiwei"
+      family-names: "Wu"
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - given-names: "Qian"
+      family-names: "Peng"
+      email: "qianpeng@student.unimelb.edu.au"
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  date-published: "2026-12-12"
+  url: "https://github.com/zxcipo753/list-edge-coloring-below-square-root"

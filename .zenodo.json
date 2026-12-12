@@ -1,0 +1,35 @@
+{
+  "title": "A sub-square-root error for list edge coloring",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "type": "ContactPerson"
+    }
+  ],
+  "description": "<p>Let α = 49999/100000. For every fixed multiplicity bound μ and all sufficiently large integers D, a finite loopless multigraph of maximum degree at most D and multiplicity at most μ admits a proper edge coloring from arbitrary lists of size D + ⌈16D<sup>α</sup>⌉. In a properly edge-colored multigraph with the same degree and multiplicity bounds, color classes of at least this size guarantee a matching containing exactly one edge of each color.</p><p>Both results follow from a theorem on choosing disjoint representatives from lists of disjoint pairs. An early matching supplies centers for augmenting stars with six free leaves. Exact joint survival probabilities center the degree errors, and removal of whole edges controls their variance in the incidence quadratic form. A polynomial correction with a normalized Dirichlet kernel as residual keeps the surviving degrees close to one. Bounds on weights through several prescribed leaves control the use of each center. A protected matching frees the second slot of each remaining request when only its first slot is reserved.</p><p>As an immediate consequence of the same local matching proposition, every nonempty D-regular 3-uniform hypergraph on N vertices with pair degrees at most μ and D sufficiently large admits a matching leaving fewer than (N/2)D<sup>−50008/100000</sup> vertices uncovered, improving the Alon–Kim–Spencer D<sup>−1/2</sup> exponent in the 3-uniform case uniformly in N.</p>",
+  "keywords": [
+    "list edge coloring",
+    "list chromatic index",
+    "rainbow matchings",
+    "augmenting stars",
+    "hypergraph matchings"
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng"
+}
