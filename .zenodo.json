@@ -1,5 +1,5 @@
 {
-  "title": "A sub-square-root error for list edge coloring",
+  "title": "Sub-two-fifths list edge coloring, uniform hypergraph matchings, and higher-rank chromatic indices",
   "creators": [
     {
       "name": "Wu, Peiwei",
@@ -17,15 +17,17 @@
       "type": "ContactPerson"
     }
   ],
-  "description": "<p>Let α = 49999/100000. For every fixed multiplicity bound μ and all sufficiently large integers D, a finite loopless multigraph of maximum degree at most D and multiplicity at most μ admits a proper edge coloring from arbitrary lists of size D + ⌈16D<sup>α</sup>⌉. In a properly edge-colored multigraph with the same degree and multiplicity bounds, color classes of at least this size guarantee a matching containing exactly one edge of each color.</p><p>Both results follow from a theorem on choosing disjoint representatives from lists of disjoint pairs. An early matching supplies centers for augmenting stars with six free leaves. Exact joint survival probabilities center the degree errors, and removal of whole edges controls their variance in the incidence quadratic form. A polynomial correction with a normalized Dirichlet kernel as residual keeps the surviving degrees close to one. Bounds on weights through several prescribed leaves control the use of each center. A protected matching frees the second slot of each remaining request when only its first slot is reserved.</p><p>As an immediate consequence of the same local matching proposition, every nonempty D-regular 3-uniform hypergraph on N vertices with pair degrees at most μ and D sufficiently large admits a matching leaving fewer than (N/2)D<sup>−50008/100000</sup> vertices uncovered, improving the Alon–Kim–Spencer D<sup>−1/2</sup> exponent in the 3-uniform case uniformly in N.</p>",
+  "description": "<p>For sufficiently large D, every loopless multigraph of maximum degree at most D and fixed bounded multiplicity admits a proper edge coloring from arbitrary lists of size D + ⌈16D<sup>3/8</sup>(log D)<sup>1024</sup>⌉. The same size condition on every color class guarantees a full rainbow matching in a properly edge-colored multigraph. Both follow from a theorem on disjoint choices from lists of disjoint pairs. A D-regular triple system on N vertices with bounded pair degrees has a matching leaving at most (N/2)D<sup>−5/8</sup>(log D)<sup>896</sup> vertices uncovered, with uncovered pair-degree mass at most D<sup>3/8</sup>(log D)<sup>896</sup> at each vertex.</p><p>Two frozen triples are replaced by a bridge and four arms, covering nine free leaves. Whole-edge resampling controls the variance in the incidence quadratic form. Centering a polynomial potential on each available option and estimating its error in a weighted Euclidean norm permit a second local correction. Protected assignments then release both slots of a requested pair.</p><p>Write d = D/L for pair bound L ≤ D<sup>1−γ</sup> with fixed γ &gt; 0. In regular k-uniform systems the uncovered proportion is O(d<sup>−103/200</sup>) for k = 3 and O(d<sup>−(k−1)/(k(k−2))</sup>(log(2D))<sup>256</sup>) for k ≥ 4, uniformly in the order. The same rates bound uncovered pair-degree mass divided by D. For irregular systems the global count includes an additive O(Σ<sub>x</sub>(D − deg(x))/D). Paths of frozen edges with simultaneous control of prescribed centers and leaves yield list index at most D + ⌈16rD d<sup>−r/(r²−1)</sup>(log D)<sup>260</sup>⌉ for fixed rank r ≥ 3 and L ≤ D<sup>ξ</sup> with 0 ≤ ξ &lt; 1/r². This gives surplus O<sub>L</sub>(D<sup>5/8</sup>(log D)<sup>260</sup>) for triples of bounded pair degree.</p><p>For arbitrary correspondence covers in fixed rank r ≥ 2 with fixed pair bound μ, endpoint equalization, inclusion–exclusion and a cubic moment estimate give edge index at most D + ⌈C<sup>4</sup>D<sup>1−1/r</sup>(log D)<sup>3/r</sup>⌉, where C depends only on r and μ. Coloring vertices first costs at most two extra tokens for graph total coloring and at most r for weak total coloring of r-uniform hypergraphs. For r ≥ 3 and bounded pair degree both strong total indices are at most (r−1)D+1 for large D. Linear examples force the leading coefficient r−1.</p>",
   "keywords": [
     "list edge coloring",
     "list chromatic index",
     "rainbow matchings",
-    "augmenting stars",
-    "hypergraph matchings"
+    "hypergraph matchings",
+    "augmenting paths",
+    "correspondence coloring",
+    "total coloring"
   ],
-  "version": "1.0.0",
+  "version": "2.0.0",
   "publication_date": "2026-12-12",
   "upload_type": "publication",
   "publication_type": "preprint",
